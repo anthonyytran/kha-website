@@ -5,6 +5,8 @@ import "./TrainingVideo.css";
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const FADE_OUT = 1.55; // seconds. The clip fades to black after this.
+
 /** Silent training loop. Starts paused for people who ask for less motion. */
 const TrainingVideo = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -34,6 +36,9 @@ const TrainingVideo = () => {
         muted
         playsInline
         aria-label="Kha throwing punches on the pads in the ring"
+        onTimeUpdate={({ currentTarget }) => {
+          if (currentTarget.currentTime > FADE_OUT) currentTarget.currentTime = 0;
+        }}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />

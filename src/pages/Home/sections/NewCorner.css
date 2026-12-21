@@ -1,0 +1,73 @@
+/* Three layers share one light: haze, then the gym's name, then Kha.
+   Everything is measured from --type, the size of the lettering, so his arm
+   always reaches into the space beside "Boxing", the shortest word. */
+.corner__stage {
+  --type: min(17.5vw, 28svh);
+  --title-top: calc(50svh - var(--type) * 1.5);
+  --size: calc(var(--type) * 2.85); /* Kha's width */
+  --right: calc(var(--size) * -0.01);
+  --top: calc(var(--title-top) + var(--type) * 0.79);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.corner__figure {
+  position: absolute;
+  top: var(--top);
+  right: var(--right);
+  width: var(--size);
+  height: auto;
+}
+
+/* Centred behind his shoulders */
+.corner__haze {
+  position: absolute;
+  top: calc(var(--top) - var(--size) * 0.37);
+  right: calc(var(--right) - var(--size) * 0.45);
+  width: calc(var(--size) * 1.9);
+  max-width: none;
+  height: auto;
+}
+
+.corner__title {
+  position: absolute;
+  top: var(--title-top);
+  left: var(--gutter);
+  font-size: var(--type);
+  line-height: 0.82;
+}
+
+.corner__title > span {
+  display: block;
+}
+
+.corner__title .corner__intro {
+  margin-bottom: 0.35em;
+  font-size: clamp(1.75rem, 0.24em, 5rem);
+  line-height: 0.9;
+}
+
+/* Tall windows: the name fills the width and he stands beneath it */
+@media (max-aspect-ratio: 1/1) {
+  .corner__stage {
+    --type: min(24vw, 17svh);
+    --title-top: calc(var(--nav-height) + 2svh);
+    --size: min(122vw, 54svh);
+    --right: calc((100vw - var(--size)) / 2);
+    --top: calc(97svh - var(--size));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corner {
+    height: 135vh;
+    height: 135svh;
+  }
+
+  .corner__stage {
+    position: sticky;
+    top: 0;
+  }
+}

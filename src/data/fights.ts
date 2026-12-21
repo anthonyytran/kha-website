@@ -1,6 +1,10 @@
 // Source: https://boxrec.com/en/box-pro/1048076
-// To add a bout, put it at the top of `bouts`. Every total, running record
-// and chart on the site is calculated from this list.
+// To add a bout, put it at the top of `bouts`. Every total and running
+// record on the site is calculated from this list.
+
+import belt from "../assets/photos/belt.webp";
+import handRaised from "../assets/photos/hand-raised.webp";
+import weighIn from "../assets/photos/weigh-in.webp";
 
 export type Result = "W" | "L" | "D";
 
@@ -13,6 +17,7 @@ interface Bout {
   title?: string; // title on the line, if any
   rounds?: { ended: number; scheduled: number }; // leave out if not confirmed
   weight?: string; // leave out if not confirmed
+  photo?: { src: string; width: number; height: number; alt: string };
 }
 
 export interface Fight extends Bout {
@@ -72,6 +77,12 @@ const bouts: Bout[] = [
     title: "Vacant Australian light flyweight title",
     rounds: { ended: 10, scheduled: 10 },
     weight: "47.29 kg",
+    photo: {
+      src: belt,
+      width: 620,
+      height: 674,
+      alt: "Kha with the championship belt on his shoulder, beside a man holding a trophy",
+    },
   },
   {
     opponent: "Katsunari Takayama",
@@ -82,6 +93,12 @@ const bouts: Bout[] = [
     title: "IBO world minimumweight title",
     rounds: { ended: 12, scheduled: 12 },
     weight: "47.29 kg",
+    photo: {
+      src: weighIn,
+      width: 640,
+      height: 420,
+      alt: "Kha and Katsunari Takayama at the weigh-in",
+    },
   },
   {
     opponent: "Watcharin Buacharoen",
@@ -109,6 +126,12 @@ const bouts: Bout[] = [
     venue: PAVILION,
     rounds: { ended: 1, scheduled: 6 },
     weight: "46.49 kg",
+    photo: {
+      src: handRaised,
+      width: 700,
+      height: 366,
+      alt: "The referee raises Kha's hand",
+    },
   },
   {
     opponent: "Sirachat Soising",
@@ -170,18 +193,13 @@ export const career = {
   ...totals,
   bouts: bouts.length,
   record: `${totals.wins}-${totals.losses}-${totals.draws}`,
-  /** "10 wins, 4 losses", with draws added only if he has any */
-  summary: [
-    `${totals.wins} wins`,
-    `${totals.losses} losses`,
-    ...(totals.draws ? [`${totals.draws} draws`] : []),
-  ].join(", "),
+  titleFights: bouts.filter((bout) => bout.title).length,
 };
 
 export const resultLabels: Record<Result, string> = {
-  W: "Win",
-  L: "Loss",
-  D: "Draw",
+  W: "Won",
+  L: "Lost",
+  D: "Drew",
 };
 
 /** Groups bouts by year, keeping the order they arrive in. */

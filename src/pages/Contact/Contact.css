@@ -1,50 +1,91 @@
 .contact {
-  display: grid;
-  gap: 3rem clamp(2.5rem, 6vw, 6rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(2rem, 5svh, 4rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + 1rem) var(--gutter) clamp(1.5rem, 4svh, 3rem);
 }
 
-.stack > .contact__channels {
-  margin-block: 2.5rem;
+.contact > * {
+  position: relative;
 }
 
-.contact__channels li {
-  border-top: 1px solid var(--rule);
+.contact__photo {
+  width: 100%;
+  height: auto;
 }
 
-.contact__channels li:last-child {
-  border-bottom: 1px solid var(--rule);
+.contact__text .display {
+  font-size: min(19.5vw, 10rem);
+}
+
+.contact__text p {
+  margin-top: 1.5rem;
 }
 
 .contact__channels a {
-  display: block;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
   padding-block: 1.125rem;
+  border-top: 1px solid #ffffff40;
   text-decoration: none;
+  transition: color 0.2s, padding 0.35s var(--ease);
 }
 
-.contact__label {
-  display: block;
-  color: var(--ash);
-  font-size: 1rem;
+.contact__channels a:hover {
+  padding-left: 1rem;
+  color: var(--blue-on-black);
 }
 
-.contact__value {
-  font-family: var(--font-slab);
-  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.375rem);
-  font-weight: 700;
-  line-height: 1.15;
+.contact__channels svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.contact__handle {
+  grid-column: 2;
   overflow-wrap: anywhere;
 }
 
-.contact__channels a:hover .contact__value {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.15em;
+/* Tall windows: the title overlaps the bottom of the photo */
+@media (max-aspect-ratio: 1/1) {
+  .contact__photo {
+    max-height: 62svh;
+    margin-block: -2rem -9rem;
+    object-fit: cover;
+    object-position: 60% 40%;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .contact__photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(72vw, 100svh);
+  }
+
+  .contact__text .display {
+    max-width: 5em;
+    font-size: clamp(4rem, min(13vw, 24svh), 16rem);
+  }
 }
 
 @media (min-width: 900px) {
-  .contact {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+  .contact__channels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .contact__channels a {
+    height: 100%;
+    align-content: start;
+    border-top-width: 2px;
   }
 }

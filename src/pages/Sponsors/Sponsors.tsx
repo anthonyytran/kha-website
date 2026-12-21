@@ -1,74 +1,62 @@
-import { Mail } from "lucide-react";
 import "./Sponsors.css";
-import ring from "../../assets/photos/ring.webp";
-import SponsorWall from "../../components/SponsorWall/SponsorWall";
-import Waistband from "../../components/Waistband/Waistband";
+import khaFront from "../../assets/photos/kha-front.webp";
+import { EmailIcon, InstagramIcon } from "../../components/Icons/Icons";
+import SponsorLogo from "../../components/SponsorLogo/SponsorLogo";
+import { linkProps } from "../../data/channels";
 import { instagram, sponsorEmailUrl } from "../../data/site";
 import { sponsors } from "../../data/sponsors";
 
 const Sponsors = () => (
   <>
-    <Waistband>Sponsors</Waistband>
-
-    <section className="section">
-      <div className="sponsors-intro">
-        <h2>{sponsors.length} businesses back Kha</h2>
-        <div className="stack">
-          <p>
-            Their support covers camps, medicals, travel and everything else
-            it takes to fight at national level.
-          </p>
-          <div className="actions">
-            <a href="#sponsor-kha" className="button">
-              Sponsor Kha
-            </a>
-          </div>
-        </div>
+    <section className="section section--first" data-theme="light">
+      <div className="sponsors-head">
+        <h1 className="display">
+          {sponsors.length} businesses in Kha&rsquo;s corner
+        </h1>
+        <p>
+          Support covers camps, medicals, travel and everything else it takes to
+          fight at this level.
+        </p>
       </div>
-      <SponsorWall showNames />
+      <ul className="sponsors-grid">
+        {sponsors.map((sponsor) => (
+          <li key={sponsor.name}>
+            <SponsorLogo sponsor={sponsor} />
+          </li>
+        ))}
+        <li>
+          <a href="#sponsor-kha" className="display display--small">
+            Your logo here
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <section className="section section--satin" id="sponsor-kha">
-      <div className="sponsors-offer">
-        <div className="stack">
-          <h2>Put your logo on the next fight</h2>
-          <dl>
-            <dt>Fight night branding</dt>
-            <dd>
-              Your logo on fight shorts, walkout gear and corner apparel, seen
-              live and on broadcast.
-            </dd>
-            <dt>Social and content</dt>
-            <dd>
-              Dedicated posts, training footage and fight-week coverage across
-              Kha&rsquo;s channels.
-            </dd>
-          </dl>
-          <p>Get in touch and Kha will send you the partnership deck.</p>
-          <div className="actions">
-            <a href={sponsorEmailUrl} className="button">
-              <Mail size={20} aria-hidden="true" />
-              Email Kha
-            </a>
-            <a
-              href={instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link"
-            >
-              Message on Instagram
-            </a>
-          </div>
+    <section id="sponsor-kha" className="sponsor-kha" data-theme="blue">
+      <div className="sponsor-kha__text">
+        <h2 className="display">Get in his corner</h2>
+        <p>
+          Want to back Kha for his next fight? Send him an email or a message on
+          Instagram.
+        </p>
+        <div className="actions">
+          <a {...linkProps(sponsorEmailUrl)} className="button">
+            <EmailIcon />
+            Email Kha
+          </a>
+          <a {...linkProps(instagram.url)} className="button button--quiet">
+            <InstagramIcon />
+            Message Kha
+          </a>
         </div>
-        <img
-          className="photo"
-          src={ring}
-          width={400}
-          height={500}
-          alt="The referee raises Kha's hand after a win. Sponsor logos are printed on his fringed shorts."
-          loading="lazy"
-        />
       </div>
+      <img
+        src={khaFront}
+        width={545}
+        height={930}
+        alt="Kha with his guard up"
+        loading="lazy"
+      />
     </section>
   </>
 );

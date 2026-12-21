@@ -1,0 +1,159 @@
+/* Without motion the chapters simply follow one another */
+.story {
+  padding-bottom: var(--section);
+}
+
+.chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--section) var(--gutter) 0;
+}
+
+.chapter__photo img {
+  width: 100%;
+  height: 100%;
+  max-height: 100svh;
+  object-fit: contain;
+}
+
+.chapter__text {
+  position: relative;
+}
+
+.chapter__title {
+  font-size: clamp(3.25rem, min(10vw, 19svh), 13rem);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .chapter__title {
+    font-size: clamp(3.25rem, 14.5vw, 9rem);
+  }
+}
+
+.chapter__line {
+  display: block;
+  overflow: clip;
+  /* Room for the tops and tails of the letters inside the clip */
+  padding-block: 0.05em;
+  margin-block: -0.05em;
+}
+
+.chapter__line > span {
+  display: block;
+}
+
+.chapter__note {
+  margin-top: clamp(1rem, 2.4svh, 2rem);
+}
+
+.chapter__date {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.story__progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Starts underneath the hero's last screen, so chapter one lights up the
+     moment the hero goes dark. The hero shows through until then. */
+  .story {
+    height: 620vh;
+    height: 620svh;
+    margin-top: -100vh;
+    margin-top: -100svh;
+    padding: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  .story__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .chapter {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .chapter__photo {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 64%;
+  }
+
+  .chapter__photo img {
+    object-position: 50% 100%;
+    transform-origin: 50% 35%;
+  }
+
+  .chapter__text {
+    position: absolute;
+    inset: auto var(--gutter) calc(clamp(1.25rem, 3svh, 2.25rem) + 2.25rem);
+  }
+
+  .story__progress {
+    position: absolute;
+    inset: auto var(--gutter) clamp(1.25rem, 3svh, 2.25rem);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .story__progress li {
+    background: #ffffff40;
+  }
+
+  .story__bar {
+    display: block;
+    height: 3px;
+    background: #fff;
+    transform-origin: left;
+  }
+}
+
+/* Wide windows: photo on one side, words across it */
+@media (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .chapter__photo {
+    inset: 0;
+    height: 100%;
+  }
+
+  .chapter__photo img {
+    object-position: 82% 50%;
+  }
+
+  .chapter__note {
+    max-width: 30rem;
+  }
+
+  .chapter--world-title .chapter__photo {
+    height: 76%;
+  }
+
+  .chapter--world-title .chapter__photo img {
+    object-position: 100% 0;
+    transform-origin: 80% 30%;
+  }
+
+  .chapter--champion .chapter__photo img {
+    object-position: 8% 50%;
+  }
+
+  .chapter--champion .chapter__text {
+    text-align: right;
+  }
+
+  .chapter--champion .chapter__note {
+    margin-left: auto;
+    text-align: left;
+  }
+}

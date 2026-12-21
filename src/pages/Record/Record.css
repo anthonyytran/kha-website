@@ -1,80 +1,169 @@
-.record {
-  display: grid;
-  gap: 3.5rem clamp(2.5rem, 6vw, 6rem);
+/* A win is lit, a loss is not. Blue marks a title fight. */
+.record-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + 1rem) var(--gutter) clamp(2rem, 5svh, 4rem);
 }
 
-.record__summary {
-  display: grid;
-  gap: 1.5rem;
+.record-head > img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(74vw, 108svh);
+  height: auto;
 }
 
-.record__summary .photo {
-  aspect-ratio: 4 / 3;
-  object-position: 50% 45%;
+.record-head > * + * {
+  position: relative;
 }
 
-.record__years {
-  display: grid;
-  gap: 3rem;
+.record-head__title span {
+  display: block;
 }
 
-.record__year {
-  padding-bottom: 0.75rem;
-  color: var(--ash);
-  font-size: 1.75rem;
-  letter-spacing: 0;
+.record-head__wins {
+  margin-left: -0.03em;
+  font-size: min(33vw, 62svh);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+}
+
+.record-head__from {
+  margin-top: 0.35em;
+  font-size: clamp(2.25rem, 5.6vw, 6rem);
+}
+
+.record-head p {
+  margin-top: 1.5rem;
+}
+
+.record-head a {
+  text-underline-offset: 0.2em;
+}
+
+/* Tall windows: close in on the referee and Kha */
+@media (max-aspect-ratio: 1/1) {
+  .record-head {
+    overflow: hidden;
+  }
+
+  .record-head > img {
+    top: calc(var(--nav-height) * 0.8);
+    right: -8vw;
+    width: min(150vw, 74svh);
+    max-width: none;
+  }
+}
+
+.record-years {
+  padding: clamp(3rem, 8vw, 8rem) var(--gutter) var(--section);
+}
+
+.record-year + .record-year {
+  margin-top: clamp(4rem, 9vw, 9rem);
+}
+
+.record-year__label {
+  margin-bottom: 1.5rem;
 }
 
 .bout {
-  --mark-size: 1.625rem;
-
   display: grid;
-  grid-template-columns: 2.625rem 1fr;
-  gap: 0.375rem 1.25rem;
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--rule);
+  gap: 0.75rem;
+  padding-block: clamp(1.5rem, 2.6vw, 2.5rem);
+  border-top: 1px solid #ffffff2e;
+}
+
+.bout__result {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: none;
+}
+
+.bout__mark {
+  font-weight: 700;
+}
+
+.bout__record {
+  color: var(--ash);
+  font-variant-numeric: tabular-nums;
+}
+
+.bout__name {
+  font-size: clamp(2.5rem, 6.4vw, 7rem);
+  line-height: 0.88;
+}
+
+.bout--L .bout__name,
+.bout--L .bout__mark {
+  color: #7f8590;
 }
 
 .bout__title {
-  margin-top: 0.125rem;
-  color: var(--gold);
-  font-weight: 600;
+  max-width: none;
+  margin-top: 0.75rem;
+  color: var(--blue-on-black);
+  font-weight: 650;
 }
 
-.bout__venue,
-.bout__details {
+.bout__detail {
+  max-width: none;
+  margin-top: 0.25rem;
   color: var(--ash);
-  font-size: 1rem;
 }
 
-.bout__details {
-  grid-column: 2;
+.bout__title + .bout__detail {
+  margin-top: 0;
 }
 
-@media (min-width: 600px) {
+.bout__name + .bout__detail {
+  margin-top: 0.75rem;
+}
+
+.bout__photo {
+  width: min(100%, 38rem);
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 700px) {
   .bout {
-    grid-template-columns: 2.625rem 1fr 14.5rem;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1.5rem;
   }
 
-  .bout__details {
-    grid-column: auto;
-    text-align: right;
+  .bout__result {
+    display: block;
+    padding-top: 0.25rem;
+  }
+
+  .bout__result span {
+    display: block;
   }
 }
 
 @media (min-width: 1000px) {
-  .record {
-    grid-template-columns: 4fr 7fr;
+  .record-year {
+    display: grid;
+    grid-template-columns: 34% 1fr;
     align-items: start;
   }
 
-  .record__summary {
+  .record-year__label {
     position: sticky;
-    top: calc(var(--nav-height) + 2rem);
+    top: calc(var(--nav-height) + 1rem);
+    margin: 0;
+    font-size: clamp(6rem, 15vw, 17rem);
+    line-height: 0.76;
   }
 
-  .record__summary .photo {
-    aspect-ratio: auto;
-    max-height: calc(100svh - 24rem);
+  .record-year__bouts > :first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 }

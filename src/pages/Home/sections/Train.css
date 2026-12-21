@@ -1,0 +1,45 @@
+.train {
+  display: grid;
+  gap: 2.5rem;
+  padding: var(--section) var(--gutter);
+}
+
+.train__title span {
+  display: block;
+}
+
+.train__title {
+  font-size: clamp(6rem, 33vw, 20rem);
+  line-height: 0.78;
+}
+
+.train__note {
+  display: grid;
+  justify-items: start;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 699px) {
+  .train .training-video {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (min-width: 700px) {
+  .train {
+    grid-template-columns: 1fr minmax(0, 34vw);
+    gap: var(--gutter);
+    align-items: stretch;
+  }
+
+  .train__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .train__title {
+    font-size: clamp(8rem, 21vw, 24rem);
+  }
+}

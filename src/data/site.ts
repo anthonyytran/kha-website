@@ -20,7 +20,7 @@ export const pages: Page[] = [
     label: "About",
     title: "About Kha Lu | Professional Boxer",
     description:
-      "Kha Lu is a professional boxer from Melbourne, representing his childhood gym, Lionsden. Read about his career and titles.",
+      "Kha Lu is a professional boxer from Melbourne, fighting out of Northern Boxing Academy. Read about his career and titles.",
   },
   {
     path: "/record",
@@ -34,14 +34,14 @@ export const pages: Page[] = [
     label: "Sponsors",
     title: "Sponsors | Kha Lu",
     description:
-      "Meet the businesses that back Kha Lu, and find out what sponsors receive.",
+      "Meet the businesses that back professional boxer Kha Lu, and get in touch about sponsoring him.",
   },
   {
     path: "/contact",
     label: "Contact",
-    title: "Contact Kha Lu | Sponsorship, Media and Training",
+    title: "Contact Kha Lu | Training, Coaching and Sponsorship",
     description:
-      "Contact Kha Lu about sponsorship, media requests, event bookings or personal training.",
+      "Message Kha Lu on Instagram or send him an email about personal training, coaching or sponsorship.",
   },
 ];
 
