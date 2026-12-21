@@ -1,68 +1,39 @@
-import React from "react";
-import "./Footer.css";
-import instagramIcon from "../../assets/images/instagram.png";
-import tiktokIcon from "../../assets/images/tiktok.png";
 import { Link } from "react-router-dom";
+import "./Footer.css";
+import { email, instagram, pages, tiktok } from "../../data/site";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <footer className="footer">
-      <div className="footer-content">
-        <div className="site-map">
-          <div className="social-links">
-            <a
-              href="https://www.instagram.com/_khalu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="Instagram"
-            >
-              <img
-                src={instagramIcon}
-                alt="Instagram"
-                className="social-icon"
-              />
-            </a>
-            <a
-              href="https://www.tiktok.com/@_kha.lu?lang=en"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="TikTok"
-            >
-              <img src={tiktokIcon} alt="TikTok" className="social-icon" />
-            </a>
-          </div>
-
-          <nav aria-label="Footer Navigation">
-            <ul className="site-map-links">
-              <li>
-                <Link to="/">Home</Link>
-              </li>
-              <li>
-                <Link to="/about">About</Link>
-              </li>
-              <li>
-                <Link to="/record">Record</Link>
-              </li>
-              <li>
-                <Link to="/sponsors">Sponsors</Link>
-              </li>
-              <li>
-                <Link to="/contact">Contact</Link>
-              </li>
-            </ul>
-          </nav>
-        </div>
-
-        <p className="copyright">
-          &copy; {currentYear} Kha Lu | All rights reserved
-        </p>
-      </div>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="footer">
+    <div className="footer__inner">
+      <nav aria-label="Footer">
+        <ul className="footer__links">
+          {pages.map(({ path, label }) => (
+            <li key={path}>
+              <Link to={path}>{label}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ul className="footer__links">
+        <li>
+          <a href={instagram.url} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+        </li>
+        <li>
+          <a href={tiktok.url} target="_blank" rel="noopener noreferrer">
+            TikTok
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${email}`}>Email</a>
+        </li>
+      </ul>
+      <p className="footer__copyright">
+        &copy; {new Date().getFullYear()} Kha Lu. All rights reserved.
+      </p>
+    </div>
+  </footer>
+);
 
 export default Footer;

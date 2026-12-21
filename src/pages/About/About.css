@@ -1,310 +1,58 @@
-.about-page-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background-color: var(--color-black);
-  color: var(--color-white);
-  font-family: 'Bebas Neue', sans-serif;
-  padding-top: 5rem; 
-}
-
-/* Main Sections */
-.about-section {
-  display: flex;
-  justify-content: center;
-  padding: 5rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  position: relative;
-}
-
-/* Remove border on the last section */
-.about-section:last-child {
-  border-bottom: none;
-}
-
-/* Container for content within each section */
-.about-section-content {
-  display: flex;
-  width: 100%;
-  max-width: 1200px;
-  align-items: center;
-  gap: 2rem;
-  flex-direction: row;
-  position: relative;
-}
-
-/* Alternate the positions for even sections: image on the right, text on the left */
-.about-section:nth-child(even) .about-section-content {
-  flex-direction: row-reverse;
-}
-
-.about-section-image,
-.about-section-text {
-  flex: 1;
-}
-
-.about-section-image img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.about-section-image img:hover {
-  transform: scale(1.02);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-}
-
-.about-section-text {
-  text-align: left;
-}
-
-.section-title {
-  font-size: 2.5rem;
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-  position: relative;
-  display: inline-block;
-}
-
-.section-title:after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 40%;
-  height: 3px;
-  background-color: var(--color-primary);
-}
-
-.about-section p {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-  color: var(--color-white);
-}
-
-.about-section .section-title {
-  font-size: 2.5rem;
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-}
-
-.about-section strong {
-  color: var(--color-primary);
-}
-
-/* Enhanced Biography Section */
-.biography-content {
-  background: linear-gradient(145deg, rgba(25, 25, 25, 0.6), rgba(10, 10, 10, 0.6));
-  padding: 1.5rem;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-  border-left: 3px solid var(--color-primary);
-  position: relative;
-}
-
-.biography-content p {
-  position: relative;
-  z-index: 2;
-}
-
-/* Enhanced Stats Section */
-.stats-container {
-  background: linear-gradient(145deg, rgba(25, 25, 25, 0.6), rgba(10, 10, 10, 0.6));
-  padding: 1.5rem;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-}
-
-.stats-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.about-story,
+.about-honours {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 3rem clamp(2.5rem, 6vw, 6rem);
 }
 
-.stats-list li {
-  padding: 0.8rem 1rem;
-  background: rgba(30, 30, 30, 0.7);
-  border-radius: 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: transform 0.2s ease, background 0.2s ease;
-  margin-bottom: 0;
-  color: var(--color-white);
+.stack > .about-facts {
+  margin-top: 2.5rem;
 }
 
-.stats-list li:hover {
-  transform: translateY(-3px);
-  background: rgba(40, 40, 40, 0.8);
+.about-facts div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
 }
 
-.stat-label {
-  font-weight: bold;
-  color: var(--color-primary);
+.about-facts dt {
+  color: var(--ash);
 }
 
-.stat-value {
-  color: var(--color-white);
+.about-facts dd {
+  font-weight: 600;
 }
 
-/* Enhanced Accomplishments List */
-.accomplishments-list {
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0;
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: var(--color-white);
+.about-honours ul {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 2.5rem 2rem;
 }
 
-.accomplishments-list li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 15px 12px 20px;
-  margin-bottom: 15px;
-  background: linear-gradient(145deg, rgba(30, 30, 30, 0.7), rgba(15, 15, 15, 0.7));
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
-  border-left: 3px solid var(--color-primary);
+.about-honours li {
+  padding-left: 1.25rem;
+  border-left: 5px solid var(--gold);
 }
 
-.accomplishments-list li:hover {
-  transform: translateX(5px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+.about-honours li p {
+  color: var(--slate);
 }
 
-.accomplishment-icon {
-  flex-shrink: 0;
-  color: var(--color-primary);
-}
-
-.accomplishments-list li strong {
-  font-weight: bold;
-  color: var(--color-primary);
-}
-
-/* Responsive Styles for Mobile Devices */
-@media (max-width: 768px) {
-  .about-section-content {
-    display: flex;
-    flex-direction: column; 
-    align-items: center; 
-    text-align: center;
-  }
-
-  .about-section:nth-child(even) .about-section-content {
-    flex-direction: column !important; 
-  }
-
-  .about-section-image {
-    width: 100%; 
-    max-width: 100%;
-    margin-bottom: 1.5rem; 
-  }
-
-  .about-section-image img {
-    width: 100%; 
-    height: auto; 
-    object-fit: cover; 
-  }
-
-  .about-section-text {
-    width: 100%; 
-    text-align: center; 
-  }
-
-  .section-title:after {
-    left: 30%;
-    width: 40%;
-  }
-
-  .about-section {
-    padding: 3rem 1.5rem; 
-  }
-
-  .section-title {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .about-section p,
-  .stats-list li,
-  .accomplishments-list li {
-    font-size: 1.1rem; 
-  }
-
-  .accomplishments-list li {
-    padding: 12px 15px;
-    text-align: left;
-  }
-  
-  .stats-list {
+@media (max-width: 479px) {
+  .about-facts div {
     grid-template-columns: 1fr;
   }
-  
-  .stats-list li {
-    text-align: left;
-  }
-  
-  .biography-content::before {
-    left: 50%;
-    transform: translateX(-50%);
-  }
 }
 
-@media (max-width: 480px) {
-  .about-section {
-    padding: 2rem 1rem; 
+@media (min-width: 900px) {
+  .about-story {
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
   }
 
-  .section-title {
-    font-size: 1.8rem; 
-  }
-
-  .section-title:after {
-    left: 30%;
-    width: 40%;
-  }
-
-  .about-section-image {
-    margin-bottom: 1rem; 
-  }
-
-  .about-section p,
-  .stats-list li,
-  .accomplishments-list li {
-    font-size: 1rem;
-  }
-
-  .accomplishments-list li {
-    padding: 10px 12px;
-    gap: 10px;
-  }
-
-  .accomplishment-icon {
-    width: 18px;
-    height: 18px;
-  }
-
-  .biography-content {
-    padding: 1.2rem;
-  }
-  
-  .stats-container {
-    padding: 1.2rem;
-  }
-  
-  .stats-list li {
-    padding: 0.7rem 0.8rem;
+  .about-honours {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
   }
 }

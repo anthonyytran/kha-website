@@ -1,126 +1,60 @@
 import { Link } from "react-router-dom";
 import "./Contact.css";
-import khaContact from "../../assets/images/kha-contact.jpg";
-import { Instagram, Mail, Shirt, Megaphone } from "lucide-react";
+import headphones from "../../assets/photos/headphones.webp";
+import Waistband from "../../components/Waistband/Waistband";
+import { email, instagram, tiktok } from "../../data/site";
 
-const Contact = () => {
-  return (
-    <div className="contact-page-container">
-      {/* Page Header */}
-      <div className="contact-header">
-        <p className="contact-eyebrow">Partnerships &amp; Enquiries</p>
-        <h1>Contact</h1>
-        <p className="contact-subtitle">
-          For sponsorship enquiries, partnership proposals, media requests or
-          event bookings, message me directly on Instagram or send an email.
-        </p>
-      </div>
+const channels = [
+  { label: "Instagram", value: instagram.handle, url: instagram.url },
+  { label: "Email", value: email, url: `mailto:${email}` },
+  { label: "TikTok", value: tiktok.handle, url: tiktok.url },
+];
 
-      <div className="contact-grid">
-        <div className="contact-photo">
-          <img src={khaContact} alt="Kha Lu Boxing" />
-          <div className="contact-photo-caption">
-            <span className="contact-photo-name">Kha Lu</span>
-            <span className="contact-photo-role">
-              Professional Boxer — Melbourne, Australia
-            </span>
-          </div>
-        </div>
+const Contact = () => (
+  <>
+    <Waistband>Contact</Waistband>
 
-        <div className="contact-card get-in-touch-card">
-          <h2>Get In Touch</h2>
-          <p className="card-subtext">
-            Partnership decks and tier details available on request.
-          </p>
-
-          <div className="contact-rows">
-            <a
-              href="https://www.instagram.com/_khalu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-row"
-            >
-              <span className="contact-row-icon">
-                <Instagram size={20} />
-              </span>
-              <span className="contact-row-text">
-                <span className="contact-row-label">Instagram</span>
-                <span className="contact-row-value">@_khalu</span>
-              </span>
-            </a>
-
-            <a href="mailto:Khalu01@hotmail.com" className="contact-row">
-              <span className="contact-row-icon">
-                <Mail size={20} />
-              </span>
-              <span className="contact-row-text">
-                <span className="contact-row-label">Email</span>
-                <span className="contact-row-value">Khalu01@hotmail.com</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* What Partners Receive */}
-      <div className="partners-section">
-        <div className="partners-heading">
-          <span className="heading-line" />
-          <h2>What Partners Receive</h2>
-          <span className="heading-line" />
-        </div>
-
-        <div className="partners-grid">
-          <div className="partner-card">
-            <span className="partner-card-icon">
-              <Shirt size={22} />
-            </span>
-            <h3>Fight Night Branding</h3>
-            <p>
-              Your logo on fight shorts, walkout gear and corner apparel,
-              seen live and on broadcast.
-            </p>
-          </div>
-
-          <div className="partner-card">
-            <span className="partner-card-icon">
-              <Megaphone size={22} />
-            </span>
-            <h3>Social &amp; Content</h3>
-            <p>
-              Dedicated posts, training footage and fight-week coverage
-              across my channels.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom CTA */}
-      <div className="next-fight-banner">
-        <div className="next-fight-text">
-          <h2>Back The Next Fight</h2>
+    <section className="section">
+      <div className="contact">
+        <div className="stack">
+          <h2>Talk to Kha directly</h2>
           <p>
-            Fifteen businesses already ride with the team. See who they are,
-            then get in touch to talk about joining them.
+            Message him on Instagram or send an email about sponsorship, media
+            requests, event bookings or personal training.
+          </p>
+          <ul className="contact__channels">
+            {channels.map(({ label, value, url }) => (
+              <li key={label}>
+                <a
+                  href={url}
+                  {...(url.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                >
+                  <span className="contact__label">{label}</span>
+                  <span className="contact__value">{value}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Thinking about sponsoring?{" "}
+            <Link to="/sponsors#sponsor-kha" className="text-link">
+              See what sponsors receive
+            </Link>
           </p>
         </div>
-        <div className="next-fight-actions">
-          <Link to="/sponsors" className="view-sponsors-button">
-            View Sponsors
-          </Link>
-          <a
-            href="https://www.instagram.com/_khalu/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="message-me-button"
-          >
-            <Instagram size={18} />
-            <span>Message Me</span>
-          </a>
-        </div>
+        <img
+          className="photo"
+          src={headphones}
+          width={1080}
+          height={1080}
+          alt="Kha sits in the gym with headphones on and his hands wrapped"
+        />
       </div>
-    </div>
-  );
-};
+    </section>
+  </>
+);
 
 export default Contact;

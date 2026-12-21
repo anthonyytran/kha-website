@@ -1,59 +1,92 @@
+import { Link } from "react-router-dom";
 import "./About.css";
-import khaHeadphones from "../../assets/images/kha-about.jpg";
-import khaBoxing from "../../assets/images/kha-about2.jpg";
-import khaBoxing2 from "../../assets/images/kha-about3.jpg";
-import rawAboutData from "./aboutData.json";
-import { AboutData } from "./types";
-import AboutSection from "./components/AboutSection";
-import StatsList from "./components/StatsList";
-import AccomplishmentsList from "./components/AccomplishmentsList";
-import FormattedText from "../../components/FormattedText/FormattedText";
+import guard from "../../assets/photos/guard.webp";
+import team from "../../assets/photos/team.webp";
+import Waistband from "../../components/Waistband/Waistband";
+import { career, fights } from "../../data/fights";
 
-const aboutData = rawAboutData as AboutData;
+const debut = fights[fights.length - 1];
 
-const images: Record<string, string> = {
-  khaHeadphones,
-  khaBoxing,
-  khaBoxing2,
-};
+const facts = [
+  { label: "Fights out of", value: "Melbourne, Australia" },
+  { label: "Gym", value: "Lionsden" },
+  { label: "Weight classes", value: "Minimumweight and light flyweight" },
+  { label: "Professional debut", value: `${debut.month} ${debut.year}` },
+  { label: "Professional record", value: career.record },
+];
 
-const About = () => {
-  const { biography, stats, accomplishments } = aboutData;
+const honours = [
+  { name: "Australian minimumweight title", detail: "Won December 2025" },
+  { name: "Australian light flyweight title", detail: "Won April 2025" },
+  { name: "Victorian Gold light flyweight champion" },
+  { name: "Victorian Silver light flyweight champion" },
+  { name: "Fight of the Night", detail: "Three times" },
+];
 
-  return (
-    <div className="about-page-container">
-      <AboutSection
-        title={biography.title}
-        image={images[biography.image]}
-        imageAlt={`Kha Lu ${biography.title}`}
-      >
-        <div className="biography-content">
-          {biography.content.map((paragraph, index) => (
-            <p key={index}>
-              <FormattedText text={paragraph.text} />
-            </p>
-          ))}
+const About = () => (
+  <>
+    <Waistband>About</Waistband>
+
+    <section className="section">
+      <div className="about-story">
+        <div className="stack">
+          <h2>Raised at Lionsden</h2>
+          <p>
+            Kha Lu is a professional boxer fighting out of Australia. He started
+            young, driven by a passion for the sport and a determination to push
+            past his limits.
+          </p>
+          <p>
+            He has trained under some of the best coaches and faced talented
+            fighters at home and overseas. He still represents Lionsden, his
+            childhood gym.
+          </p>
+          <dl className="about-facts">
+            {facts.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </AboutSection>
+        <img
+          className="photo"
+          src={team}
+          width={1080}
+          height={1346}
+          alt="Kha in the ring with his gloves around his neck, surrounded by three members of his Lionsden team"
+        />
+      </div>
+    </section>
 
-      <AboutSection
-        title={stats.title}
-        image={images[stats.image]}
-        imageAlt={`Kha Lu ${stats.title}`}
-        altBackground
-      >
-        <StatsList stats={stats.items} />
-      </AboutSection>
-
-      <AboutSection
-        title={accomplishments.title}
-        image={images[accomplishments.image]}
-        imageAlt={`Kha Lu ${accomplishments.title}`}
-      >
-        <AccomplishmentsList items={accomplishments.items} />
-      </AboutSection>
-    </div>
-  );
-};
+    <section className="section section--satin">
+      <div className="about-honours">
+        <img
+          className="photo"
+          src={guard}
+          width={1080}
+          height={1080}
+          alt="Kha in the training ring with his gloves raised"
+          loading="lazy"
+        />
+        <div>
+          <h2>Titles and honours</h2>
+          <ul>
+            {honours.map(({ name, detail }) => (
+              <li key={name}>
+                <h3>{name}</h3>
+                {detail && <p>{detail}</p>}
+              </li>
+            ))}
+          </ul>
+          <Link to="/record" className="text-link">
+            See his fight record
+          </Link>
+        </div>
+      </div>
+    </section>
+  </>
+);
 
 export default About;

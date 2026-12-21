@@ -1,150 +1,82 @@
-import React, { useState } from "react";
-import { ChevronDown, Trophy } from "lucide-react";
 import "./Record.css";
-import { fights } from "../../data/fightData.tsx";
+import corner from "../../assets/photos/corner.webp";
+import ResultMark from "../../components/ResultMark/ResultMark";
+import Waistband from "../../components/Waistband/Waistband";
+import { career, fights, groupByYear, type Fight } from "../../data/fights";
 
-const Record: React.FC = () => {
-  const [expandedFightId, setExpandedFightId] = useState<number | null>(null);
-  const toggleExpand = (id: number) =>
-    setExpandedFightId((prevId) => (prevId === id ? null : id));
-
-  const wins = fights.filter((f) => f.result === "W").length;
-  const losses = fights.filter((f) => f.result === "L").length;
-  const draws = fights.filter((f) => f.result === "D").length;
-
-  const resultLabel = { W: "Win", L: "Loss", D: "Draw" } as const;
+const BoutRow = ({ fight }: { fight: Fight }) => {
+  const details = [
+    fight.rounds &&
+      `${fight.rounds.ended} of ${fight.rounds.scheduled} rounds`,
+    fight.weight,
+  ].filter(Boolean);
 
   return (
-    <div className="record-container">
-      <h1>Record</h1>
-
-      <div className="total-record-container" role="group" aria-label="Career record summary">
-        <div className="record-grid">
-          <div className="record-stat">
-            <span className="stat-number wins">{wins}</span>
-            <span className="stat-label">Win</span>
-          </div>
-          <div className="record-stat">
-            <span className="stat-number losses">{losses}</span>
-            <span className="stat-label">Loss</span>
-          </div>
-          <div className="record-stat">
-            <span className="stat-number draws">{draws}</span>
-            <span className="stat-label">Draw</span>
-          </div>
-        </div>
+    <li className="bout">
+      <ResultMark result={fight.result} isTitleFight={Boolean(fight.title)} />
+      <div>
+        <h3>{fight.opponent}</h3>
+        {fight.title && <p className="bout__title">{fight.title}</p>}
+        <p className="bout__venue">
+          {fight.month}, {fight.venue}
+        </p>
       </div>
-
-      <div className="table-wrapper">
-        <table className="record-table" role="table">
-          <caption className="sr-only">
-            Complete professional boxing record for Kha Lu, {wins} wins, {losses} losses,{" "}
-            {draws} draws, most recent fight first
-          </caption>
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader" className="result-col">
-                Result
-              </th>
-              <th scope="col" role="columnheader" className="date-col">
-                Date
-              </th>
-              <th scope="col" role="columnheader" className="opponent-col">
-                Opponent
-              </th>
-              <th scope="col" role="columnheader" className="record-col">
-                Record
-              </th>
-              <th scope="col" role="columnheader" className="toggle-col">
-                <span className="sr-only">Details</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            {fights.map((fight) => {
-              const isExpanded = expandedFightId === fight.id;
-              const detailsId = `details-${fight.id}`;
-              return (
-                <React.Fragment key={fight.id}>
-                  <tr
-                    role="row"
-                    className={`record-row ${isExpanded ? "expanded-row" : ""}`}
-                    onClick={() => toggleExpand(fight.id)}
-                  >
-                    <td role="cell" className="result-col">
-                      <span
-                        className={`result-box ${
-                          fight.result === "W" ? "win" : fight.result === "L" ? "loss" : "draw"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {fight.result}
-                      </span>
-                      <span className="sr-only">{resultLabel[fight.result]}</span>
-                    </td>
-                    <td role="cell" className="date-col">
-                      {fight.date}
-                    </td>
-                    <td role="cell" className="opponent-col">
-                      <span className="opponent-name">{fight.opponent}</span>
-                      {fight.title && (
-                        <span className="title-fight-badge">
-                          <Trophy size={13} aria-hidden="true" />
-                          {fight.title}
-                        </span>
-                      )}
-                    </td>
-                    <td role="cell" className="record-col">
-                      {fight.record}
-                    </td>
-                    <td role="cell" className="toggle-col">
-                      <button
-                        type="button"
-                        className="toggle-button"
-                        aria-expanded={isExpanded}
-                        aria-controls={detailsId}
-                      >
-                        <span className="sr-only">
-                          {isExpanded ? "Hide" : "Show"} fight details vs {fight.opponent}
-                        </span>
-                        <ChevronDown
-                          size={20}
-                          className={`toggle-icon ${isExpanded ? "open" : ""}`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </td>
-                  </tr>
-                  <tr
-                    role="row"
-                    className={`details-row ${isExpanded ? "open" : ""}`}
-                    id={detailsId}
-                    hidden={!isExpanded}
-                  >
-                    <td role="cell" colSpan={5}>
-                      <div className="details-content">
-                        <p>
-                          <strong>Weight:</strong> {fight.weight}
-                        </p>
-                        <p>
-                          <strong>Venue:</strong> {fight.venue}
-                        </p>
-                        {fight.rounds && (
-                          <p>
-                            <strong>Rounds:</strong> {fight.rounds}
-                          </p>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                </React.Fragment>
-              );
-            })}
-          </tbody>
-        </table>
+      <div className="bout__details">
+        {details.length > 0 && <p>{details.join(", ")}</p>}
+        <p>Record {fight.record}</p>
       </div>
-    </div>
+    </li>
   );
 };
+
+const Record = () => (
+  <>
+    <Waistband>Record</Waistband>
+
+    <section className="section">
+      <div className="record">
+        <div className="record__summary">
+          <h2>{career.summary}</h2>
+          <p>
+            {career.bouts} professional bouts since{" "}
+            {fights[fights.length - 1].year}, including{" "}
+            {fights.filter((fight) => fight.title).length} title fights, marked
+            here with a gold edge. Source:{" "}
+            <a
+              href="https://boxrec.com/en/box-pro/1048076"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              BoxRec
+            </a>
+          </p>
+          <img
+            className="photo"
+            src={corner}
+            width={1080}
+            height={1350}
+            alt="Kha rests in his corner between rounds of sparring, arms along the ropes and his back tattoo showing"
+          />
+        </div>
+
+        <div className="record__years">
+          {groupByYear(fights).map(([year, yearFights]) => (
+            <section key={year} aria-labelledby={`year-${year}`}>
+              <h2 className="record__year" id={`year-${year}`}>
+                {year}
+              </h2>
+              <ol>
+                {yearFights.map((fight) => (
+                  <BoutRow key={fight.id} fight={fight} />
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  </>
+);
 
 export default Record;

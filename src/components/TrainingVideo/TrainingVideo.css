@@ -1,0 +1,28 @@
+.training-video {
+  position: relative;
+  background: var(--black);
+}
+
+.training-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.training-video button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: var(--black);
+  color: var(--satin);
+  cursor: pointer;
+}
+
+.training-video button:hover {
+  color: var(--gold);
+}

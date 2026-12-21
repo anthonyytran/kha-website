@@ -1,246 +1,63 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import "./Navbar.css";
-import instagramIcon from "../../assets/images/instagram.png";
-import tiktokIcon from "../../assets/images/tiktok.png";
-import logoIcon from "../../assets/images/kha-logo2.png";
-import lionsdenLogo from "../../assets/images/kha-logo2.png"; // Assuming same logo
+import logo from "../../assets/brand/logo.webp";
+import { pages } from "../../data/site";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isScrollingUp, setIsScrollingUp] = useState(true);
-  const [lastScrollTop, setLastScrollTop] = useState(0);
-  const [showNavbar, setShowNavbar] = useState(false);
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const { pathname } = useLocation();
+  const closeMenu = () => menuRef.current?.close();
 
-  const location = useLocation();
-  const navLinksRef = useRef<HTMLUListElement>(null);
-  const initialLoadTimerRef = useRef<NodeJS.Timeout | null>(null);
+  useEffect(closeMenu, [pathname]);
 
-  const closeMenu = () => {
-    setIsOpen(false);
-    document.body.style.overflow = "visible";
-  };
-
-  const toggleMenu = () => {
-    const nextIsOpen = !isOpen;
-    setIsOpen(nextIsOpen);
-    document.body.style.overflow = nextIsOpen ? "hidden" : "visible";
-  };
-
+  // The menu only exists on small screens, so close it if the window grows
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        isOpen &&
-        navLinksRef.current &&
-        !navLinksRef.current.contains(event.target as Node) &&
-        !(event.target as Element).closest(".hamburger")
-      ) {
-        closeMenu();
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.body.style.overflow = "visible";
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop =
-        window.pageYOffset || document.documentElement.scrollTop;
-      setIsScrolled(scrollTop > 20);
-      if (scrollTop > lastScrollTop + 10) {
-        setIsScrollingUp(false);
-      } else if (scrollTop < lastScrollTop - 5 || scrollTop <= 10) {
-        setIsScrollingUp(true);
-      }
-      if (isInitialLoad && scrollTop > 20) {
-        if (initialLoadTimerRef.current) {
-          clearTimeout(initialLoadTimerRef.current);
-        }
-        setShowNavbar(true);
-        setIsInitialLoad(false);
-      }
-      setLastScrollTop(scrollTop <= 0 ? 0 : scrollTop);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (initialLoadTimerRef.current) {
-        clearTimeout(initialLoadTimerRef.current);
-      }
-    };
-  }, [lastScrollTop, isInitialLoad]);
-
-  useEffect(() => {
-    closeMenu();
-    setTimeout(() => {
-      const scrollTop =
-        window.pageYOffset || document.documentElement.scrollTop;
-      setIsScrolled(scrollTop > 20);
-      setIsScrollingUp(true);
-      setLastScrollTop(scrollTop);
-    }, 100);
-  }, [location]);
-
-  useEffect(() => {
-    if (isInitialLoad) {
-      initialLoadTimerRef.current = setTimeout(() => {
-        setShowNavbar(true);
-        setIsInitialLoad(false);
-      }, 800);
-    }
-    return () => {
-      if (initialLoadTimerRef.current && isInitialLoad) {
-        clearTimeout(initialLoadTimerRef.current);
-      }
-    };
-  }, [isInitialLoad]);
-
-  const getNavItemStyle = (index: number) => {
-    return { "--item-index": index } as React.CSSProperties;
-  };
-
-  const navbarClasses = `
-    navbar
-    ${isInitialLoad ? "navbar-initial-state" : ""}
-    ${showNavbar ? "navbar-animated" : ""}
-    ${isScrolled ? "scrolled" : "transparent"}
-    ${
-      isScrollingUp || isOpen || !isScrolled
-        ? "navbar-visible"
-        : "navbar-hidden"
-    }
-  `;
+    const wide = window.matchMedia("(min-width: 700px)");
+    wide.addEventListener("change", closeMenu);
+    return () => wide.removeEventListener("change", closeMenu);
+  }, []);
 
   return (
-    <nav className={navbarClasses.trim().replace(/\s+/g, " ")}>
-      <div className="navbar-container">
-        <Link to="/" className="logo">
-          <img src={logoIcon} alt="Kha Lu Logo" className="logo-icon" />
-        </Link>
-        <div
-          className={`hamburger ${isOpen ? "open" : ""}`}
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-          role="button"
-          tabIndex={0}
-          aria-expanded={isOpen}
-        >
-          <span className="line"></span>
-          <span className="line"></span>
-          <span className="line"></span>
-        </div>
+    <header className="navbar">
+      <Link to="/" className="navbar__logo">
+        <img src={logo} alt="Kha Lu, home" width={480} height={250} />
+      </Link>
 
-        {/* Apply .nav-links class to the UL */}
-        <ul className={`nav-links ${isOpen ? "open" : ""}`} ref={navLinksRef}>
-          {/* Main Links - Rendered directly inside UL */}
-          {/* Conditional divider only needed for mobile menu */}
-          {isOpen && <hr className="nav-divider top-divider" />}
-          <li style={getNavItemStyle(1)}>
-            <Link
-              to="/"
-              onClick={closeMenu}
-              className={location.pathname === "/" ? "active" : ""}
-            >
-              Home
-            </Link>
-          </li>
-          <li style={getNavItemStyle(2)}>
-            <Link
-              to="/about"
-              onClick={closeMenu}
-              className={location.pathname === "/about" ? "active" : ""}
-            >
-              About
-            </Link>
-          </li>
-          <li style={getNavItemStyle(3)}>
-            <Link
-              to="/record"
-              onClick={closeMenu}
-              className={location.pathname === "/record" ? "active" : ""}
-            >
-              Record
-            </Link>
-          </li>
-          <li style={getNavItemStyle(4)}>
-            <Link
-              to="/sponsors"
-              onClick={closeMenu}
-              className={location.pathname === "/sponsors" ? "active" : ""}
-            >
-              Sponsors
-            </Link>
-          </li>
-          <li style={getNavItemStyle(5)}>
-            <Link
-              to="/contact"
-              onClick={closeMenu}
-              className={location.pathname === "/contact" ? "active" : ""}
-            >
-              Contact
-            </Link>
-          </li>
-          {/* Conditional divider only needed for mobile menu */}
-          {isOpen && <hr className="nav-divider bottom-divider" />}
+      <nav className="navbar__links" aria-label="Main">
+        {pages.slice(1).map(({ path, label }) => (
+          <NavLink key={path} to={path}>
+            {label}
+          </NavLink>
+        ))}
+      </nav>
 
-          {/* Footer Elements - Rendered directly inside UL only when menu is open */}
-          {isOpen && (
-            <>
-              <li className="lionsden-logo" style={getNavItemStyle(6)}>
-                <img
-                  src={lionsdenLogo}
-                  alt="Lionsden Logo"
-                  className="lionsden-logo-icon"
-                />
-              </li>
-              {/* Wrap footer content in an LI for semantics and animation */}
-              <li className="mobile-footer-wrapper" style={getNavItemStyle(7)}>
-                <hr className="nav-divider" />
-                <div className="mobile-footer-content">
-                  <p className="copyright">
-                    © {new Date().getFullYear()} Kha Lu | All rights reserved
-                  </p>
-                  <div className="social-links">
-                    <a
-                      href="https://www.instagram.com/_khalu/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="social-link"
-                      aria-label="Instagram"
-                    >
-                      <img
-                        src={instagramIcon}
-                        alt="Instagram"
-                        className="social-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://www.tiktok.com/@_kha.lu?lang=en"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="social-link"
-                      aria-label="TikTok"
-                    >
-                      <img
-                        src={tiktokIcon}
-                        alt="TikTok"
-                        className="social-icon"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </li>
-            </>
-          )}
-        </ul>
-      </div>
-    </nav>
+      <button
+        type="button"
+        className="navbar__toggle"
+        aria-haspopup="dialog"
+        onClick={() => menuRef.current?.showModal()}
+      >
+        Menu
+        <Menu aria-hidden="true" />
+      </button>
+
+      {/* A native dialog handles Escape, focus and the page behind it */}
+      <dialog ref={menuRef} className="menu" aria-label="Menu">
+        <button type="button" className="navbar__toggle" onClick={closeMenu}>
+          Close
+          <X aria-hidden="true" />
+        </button>
+        <nav aria-label="Main">
+          {pages.map(({ path, label }) => (
+            <NavLink key={path} to={path} end onClick={closeMenu}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+      </dialog>
+    </header>
   );
 };
 

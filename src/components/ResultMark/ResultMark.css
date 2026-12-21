@@ -1,0 +1,27 @@
+.result-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 2px solid var(--ash);
+  color: var(--satin);
+  font-family: var(--font-slab);
+  font-size: var(--mark-size, 1.5rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.result-mark--win {
+  border-color: var(--satin);
+  background: var(--satin);
+  color: var(--black);
+}
+
+.result-mark--title::after {
+  content: "";
+  position: absolute;
+  inset: auto -2px -2px;
+  height: 14%;
+  background: var(--gold);
+}

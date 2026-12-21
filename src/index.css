@@ -1,45 +1,224 @@
-/* Import Google Fonts
-   Bebas Neue: display font for headings/titles across the site.
-   Chakra Petch: body font for paragraphs, labels, and UI text. */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
-
-/* Global Styling */
+/* Design tokens.
+   The palette comes from Kha's fight trunks: white satin, black lettering
+   and the gold of the Lionsden crest. */
 :root {
-  /* Font and rendering settings */
-  line-height: 1.5;
-  font-weight: 400;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --black: #000;
+  --satin: #f1f2f5;
+  --gold: #cc9629;
+  --ash: #abafb8; /* secondary text on black */
+  --slate: #434852; /* secondary text on satin */
+  --rule: rgb(255 255 255 / 0.2);
 
-  /* Default color palette */
-  --color-primary: #b8a153;
-  --color-primary-rgb: 184, 161, 83;
-  --color-secondary: #383737;
-  --color-background: #d3d3d3;
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-grey: #979797;
-  --color-red: #dc3545;
-  --color-green: #28a745;
+  --font-slab: "Rokkitt Variable", Rockwell, "Roboto Slab", serif;
+  --font-text: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+
+  /* Side padding for full-width blocks. Keeps their content within 80rem. */
+  --gutter: max(clamp(1.25rem, 4vw, 4rem), calc((100% - 80rem) / 2));
+  --section: clamp(4rem, 8vw, 7rem);
+  --nav-height: 4.5rem;
 }
 
-/* Reset */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  background: var(--black);
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: var(--black);
+  color: var(--satin);
+  font-family: var(--font-text);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+h2 {
+  font-family: var(--font-slab);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  word-spacing: -0.12em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--font-slab);
+  font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  word-spacing: -0.08em;
+}
+
+p {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Layout */
+.section {
+  padding: var(--section) var(--gutter);
+}
+
+.section--satin {
+  background: var(--satin);
+  color: var(--black);
+}
+
+.section--satin :focus-visible {
+  outline-color: var(--black);
+}
+
+/* Vertical rhythm for a heading, its text and its actions */
+.stack > * + * {
+  margin-top: 1.25rem;
+}
+
+.stack > .actions {
+  margin-top: 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.photo {
+  display: block;
   width: 100%;
-  height: 100%;
-  background: var(--color-black);
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
-  color: var(--color-white);
-  font-family: 'Chakra Petch', sans-serif;
+  height: auto;
+  object-fit: cover;
+}
+
+/* A sewn-on patch: solid cloth with a stitched edge */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed currentcolor;
+  opacity: 0.55;
+}
+
+.button:hover {
+  background: #e2ae44;
+}
+
+.section--satin .button {
+  background: var(--black);
+  color: var(--satin);
+}
+
+.section--satin .button:hover {
+  background: #2a2d33;
+}
+
+.text-link {
+  padding-block: 0.375rem;
+  font-weight: 600;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* Page changes */
+.page {
+  animation: page-in 0.25s ease-out;
+}
+
+.page:focus {
+  outline: none;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--satin);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
