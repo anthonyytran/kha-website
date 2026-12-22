@@ -5,7 +5,8 @@ import sparring from "../../../assets/photos/sparring.webp";
 import victory from "../../../assets/photos/victory.webp";
 import weighIn from "../../../assets/photos/weigh-in.webp";
 import RecordLink from "../../../components/RecordLink/RecordLink";
-import { gsap, MOTION_OK, useGSAP } from "../../../lib/motion";
+import { gsap, MOTION_OK, type ScrollTrigger, useGSAP } from "../../../lib/motion";
+import { LIGHTS_OUT } from "./Hero";
 
 // Every photo fades to pure black at its edges, so it lifts out of the stage
 const chapters = [
@@ -43,8 +44,7 @@ const chapters = [
   },
 ];
 
-const HOLD = 1; // how long a chapter stays lit
-const CHANGE = 0.35; // how long the lights take to go down or up
+const DARK = 120; // yPercent that puts a line of the title outside its mask
 
 /** Four chapters on one stage. The lights drop between them as you scroll. */
 const Story = () => {
@@ -54,72 +54,84 @@ const Story = () => {
     () => {
       const media = gsap.matchMedia();
       media.add(MOTION_OK, () => {
+        const parts = gsap.utils.selector(scene);
+        const link = parts(".chapter__link"); // only the last chapter has one
+        const stages = parts(".chapter").map((chapter) => {
+          const part = gsap.utils.selector(chapter);
+          return {
+            image: part(".chapter__photo img"),
+            lights: part(".chapter__photo, .chapter__shade, .chapter__note"),
+            lines: part(".chapter__line > span"),
+          };
+        });
+
+        let lit = -1; // -1 is before the first chapter, while the hero is lit
+        let change: gsap.core.Timeline | undefined;
+
+        // Scrolling picks the chapter, then the change plays by itself. Tied to the
+        // scroll position, it could be left half done with nothing to read.
+        const light = (next: number) => {
+          if (next === lit) return;
+          const way = next > lit ? 1 : -1;
+          lit = next;
+          change?.kill();
+          change = gsap.timeline();
+
+          for (const [index, { lights, lines }] of stages.entries()) {
+            const at = Number(gsap.getProperty(lines[0], "yPercent"));
+            if (index === next) {
+              if (Math.abs(at) === DARK) gsap.set(lines, { yPercent: DARK * way });
+              change
+                .to(lights, { opacity: 1, duration: 0.4, stagger: 0.08 }, 0.2)
+                .to(
+                  lines,
+                  { yPercent: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" },
+                  0.2
+                );
+            } else {
+              // Leaves the way it was already going
+              const out = at === 0 ? -DARK * way : DARK * Math.sign(at);
+              change
+                .to(lights, { opacity: 0, duration: 0.25 }, 0)
+                .to(lines, { yPercent: out, duration: 0.25, ease: "power2.in" }, 0);
+            }
+          }
+          // Hidden as well as clear, so it can't be clicked before it shows
+          const last = next === stages.length - 1;
+          change.to(link, { autoAlpha: last ? 1 : 0, duration: 0.25 }, last ? 0.4 : 0);
+        };
+
+        for (const { lights, lines } of stages) {
+          gsap.set(lights, { opacity: 0 });
+          gsap.set(lines, { yPercent: DARK });
+        }
+        gsap.set(link, { autoAlpha: 0 });
+
+        const follow = ({ progress }: ScrollTrigger) =>
+          light(
+            progress > 0
+              ? Math.min(Math.floor(progress * stages.length), stages.length - 1)
+              : -1
+          );
         const timeline = gsap.timeline({
-          defaults: { ease: "none", duration: CHANGE },
+          defaults: { ease: "none", duration: 1 },
           scrollTrigger: {
             trigger: scene.current,
-            start: "top 5%",
+            start: LIGHTS_OUT,
             end: "bottom bottom",
             scrub: 0.5,
+            onUpdate: follow,
+            onRefresh: follow,
           },
         });
-        const parts = gsap.utils.selector(scene);
         const bars = parts(".story__bar");
-
-        parts(".chapter").forEach((chapter, index, all) => {
-          const part = gsap.utils.selector(chapter);
-          const start = index * (HOLD + CHANGE * 2);
-          const lightsDown = start + CHANGE + HOLD;
-
+        stages.forEach(({ image }, index) => {
           timeline
-            .fromTo(
-              part(".chapter__photo, .chapter__shade"),
-              { opacity: 0 },
-              { opacity: 1 },
-              start
-            )
-            .fromTo(
-              part(".chapter__photo img"),
-              { scale: 1.12 },
-              { scale: 1, duration: HOLD + CHANGE * 2 },
-              start
-            )
-            .fromTo(
-              part(".chapter__line > span"),
-              { yPercent: 120 },
-              { yPercent: 0, stagger: 0.12, ease: "power2.out" },
-              start + 0.08
-            )
-            .fromTo(part(".chapter__note"), { opacity: 0 }, { opacity: 1 }, start + 0.3)
-            .fromTo(
-              bars[index],
-              { scaleX: 0 },
-              { scaleX: 1, duration: HOLD + CHANGE * 2 },
-              start
-            );
-
-          if (index === all.length - 1) {
-            // Hidden as well as clear, so it can't be clicked before it shows
-            timeline.fromTo(
-              part(".chapter__link"),
-              { autoAlpha: 0 },
-              { autoAlpha: 1 },
-              start + 0.3
-            );
-            return;
-          }
-          timeline
-            .to(
-              part(".chapter__photo, .chapter__shade, .chapter__note"),
-              { opacity: 0 },
-              lightsDown
-            )
-            .to(
-              part(".chapter__line > span"),
-              { yPercent: -120, stagger: 0.06, ease: "power2.in" },
-              lightsDown
-            );
+            .fromTo(image, { scale: 1.12 }, { scale: 1 }, index)
+            .fromTo(bars[index], { scaleX: 0 }, { scaleX: 1 }, index);
         });
+
+        return () => change?.kill();
       });
     },
     { scope: scene }

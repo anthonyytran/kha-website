@@ -2,7 +2,10 @@ import { useRef } from "react";
 import "./Hero.css";
 import SponsorButton from "../../../components/SponsorButton/SponsorButton";
 import khaFront from "../../../assets/photos/kha-front.webp";
-import { gsap, MOTION_OK, useGSAP } from "../../../lib/motion";
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "../../../lib/motion";
+
+/** Where the hero goes dark and the story lights its first chapter: as its stage reaches the top. */
+export const LIGHTS_OUT = "top 3%";
 
 /** Opens fully lit. Scrolling pushes in on Kha, then cuts the lights. */
 const Hero = () => {
@@ -13,6 +16,26 @@ const Hero = () => {
       const media = gsap.matchMedia();
       media.add(MOTION_OK, () => {
         const stage = gsap.utils.selector(scene)(".hero__stage")[0];
+
+        // A switch and not a fade tied to scrolling, so nobody can stop in the dark
+        const cutLights = ({ progress }: ScrollTrigger) => {
+          const theme = progress > 0 ? "dark" : "light";
+          if (theme === stage.dataset.theme) return;
+          stage.dataset.theme = theme;
+          gsap.to(".hero__shade", {
+            opacity: theme === "dark" ? 1 : 0,
+            duration: 0.2,
+            overwrite: true,
+          });
+        };
+        ScrollTrigger.create({
+          trigger: scene.current?.nextElementSibling, // the story
+          start: LIGHTS_OUT,
+          end: "bottom bottom",
+          onUpdate: cutLights,
+          onRefresh: cutLights,
+        });
+
         gsap
           .timeline({
             defaults: { ease: "none" },
@@ -21,16 +44,12 @@ const Hero = () => {
               start: "top top",
               end: "bottom bottom",
               scrub: 0.4,
-              onUpdate: ({ progress }) => {
-                stage.dataset.theme = progress > 0.88 ? "dark" : "light";
-              },
             },
           })
           .to(".hero__word--first", { xPercent: -14, duration: 1 }, 0)
           .to(".hero__word--last", { xPercent: 14, duration: 1 }, 0)
           .to(".hero__figure", { scale: 1.14, duration: 1 }, 0)
-          .to(".hero__foot", { autoAlpha: 0, duration: 0.1 }, 0.74)
-          .to(".hero__shade", { opacity: 1, duration: 0.06 }, 0.85);
+          .to(".hero__foot", { autoAlpha: 0, duration: 0.1 }, 0.74);
       });
     },
     { scope: scene }

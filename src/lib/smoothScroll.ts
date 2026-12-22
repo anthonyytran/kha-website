@@ -29,7 +29,16 @@ export const startSmoothScroll = () => {
 
 /** Jumps without easing, even while a smooth scroll is still running. */
 export const jumpTo = (target: number | HTMLElement) => {
-  if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
-  else if (typeof target === "number") window.scrollTo(0, target);
+  if (lenis) {
+    lenis.resize(); // the page may have just changed height
+    lenis.scrollTo(target, { immediate: true, force: true });
+  } else if (typeof target === "number") window.scrollTo(0, target);
   else target.scrollIntoView();
+};
+
+/** Eases up to the start of the page, and moves the keyboard there too. */
+export const scrollToTop = () => {
+  document.getElementById("main")?.focus({ preventScroll: true });
+  if (lenis) lenis.scrollTo(0);
+  else window.scrollTo(0, 0);
 };

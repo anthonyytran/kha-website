@@ -1,10 +1,12 @@
-// Source: https://boxrec.com/en/box-pro/1048076
 // To add a bout, put it at the top of `bouts`. Every total and running
 // record on the site is calculated from this list.
 
 import belt from "../assets/photos/belt.webp";
 import handRaised from "../assets/photos/hand-raised.webp";
 import weighIn from "../assets/photos/weigh-in.webp";
+
+/** Where every bout below comes from. */
+export const BOXREC_URL = "https://boxrec.com/en/box-pro/1048076";
 
 export type Result = "W" | "L" | "D";
 
@@ -183,7 +185,7 @@ export const fights: Fight[] = bouts.map((bout, index) => {
   return {
     ...bout,
     id: bouts.length - index,
-    record: `${wins}-${losses}-${draws}`,
+    record: `${wins}–${losses}–${draws}`,
   };
 });
 
@@ -192,8 +194,13 @@ const totals = tally(bouts);
 export const career = {
   ...totals,
   bouts: bouts.length,
-  record: `${totals.wins}-${totals.losses}-${totals.draws}`,
   titleFights: bouts.filter((bout) => bout.title).length,
+  // Counted by title, so winning one again to defend it adds nothing
+  australianTitles: new Set(
+    bouts
+      .filter(({ result, title }) => result === "W" && title?.includes("Australian"))
+      .map(({ title }) => title?.replace("Vacant ", ""))
+  ).size,
 };
 
 export const resultLabels: Record<Result, string> = {
