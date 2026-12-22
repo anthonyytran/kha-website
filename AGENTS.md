@@ -27,7 +27,8 @@
 - **Logo**: replace both `logo.webp` (dark backgrounds) and `logo-on-light.webp` (light backgrounds).
 
 ## Project Structure
-- `public/`: `404.html` (GitHub Pages redirect for deep links), `CNAME`, icons, `og.jpg` share image, training video.
+- `public/`: `404.html` (GitHub Pages redirect for paths with no file), `CNAME`, icons, `og.jpg` share image, training video.
+- `vite.config.ts`: the `page-html` plugin writes an HTML file per page (`dist/about.html` and so on) and `sitemap.xml` from `pages` in `src/data/site.ts`.
 - `src/data/`: all shared content.
 - `src/assets/`: `brand/`, `photos/`, `sponsors/`.
 - `src/lib/`: `motion.ts` (GSAP setup and the reduced motion query), `smoothScroll.ts` (Lenis).
@@ -53,4 +54,5 @@
 
 ## Notes
 - Never publish a title, statistic or date that cannot be confirmed. BoxRec is the source for bouts.
-- `index.html` holds analytics, share tags and structured data.
+- `index.html` holds analytics, share tags and structured data. The build replaces its title, description, canonical and matching share tags for every page, and fails if one of those tags is missing.
+- GitHub Pages serves `about.html` at `/about` with a 200. Without that file, or with `about/index.html`, the URL would return a 404 or redirect to `/about/`. A new route needs an entry in `pages` as well as in `App.tsx`.
