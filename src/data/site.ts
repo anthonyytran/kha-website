@@ -14,15 +14,15 @@ export const pages: Page[] = [
   {
     path: "/",
     label: "Home",
-    title: "Kha Lu | Professional Boxer, Melbourne",
+    title: "Kha Lu | Official Site",
     description:
-      "Official website of Kha Lu, professional boxer from Melbourne and two-time Australian champion. Fight record, sponsorship and training.",
+      "Kha Lu is a Melbourne-based professional boxer and two-time Australian champion. Explore his fight record, boxing journey, training and sponsorship opportunities.",
     opensOn: "light",
   },
   {
     path: "/about",
     label: "About",
-    title: "About Kha Lu | Two-Time Australian Champion Boxer",
+    title: "About | Kha Lu",
     description:
       "Kha Lu turned professional in 2022, fought for a world title in his eighth bout and won two Australian titles in 2025. Read his story.",
     opensOn: "light",
@@ -30,7 +30,7 @@ export const pages: Page[] = [
   {
     path: "/record",
     label: "Record",
-    title: "Kha Lu Fight Record | Every Professional Bout",
+    title: "Fight Record | Kha Lu",
     description:
       "Every professional bout Kha Lu has fought since his debut in March 2022, with opponents, results, venues and titles.",
     opensOn: "dark",
@@ -38,7 +38,7 @@ export const pages: Page[] = [
   {
     path: "/sponsors",
     label: "Sponsors",
-    title: "Sponsor Kha Lu | Professional Boxer, Melbourne",
+    title: "Sponsors | Kha Lu",
     description:
       "Meet the businesses that back Melbourne boxer Kha Lu, a two-time Australian champion, and get in touch about sponsoring him.",
     opensOn: "light",
@@ -46,7 +46,7 @@ export const pages: Page[] = [
   {
     path: "/contact",
     label: "Contact",
-    title: "Contact Kha Lu | Boxing Training and Sponsorship",
+    title: "Contact | Kha Lu",
     description:
       "Message Kha Lu on Instagram or send him an email about one-on-one boxing training in Melbourne, coaching or sponsorship.",
     opensOn: "dark",
