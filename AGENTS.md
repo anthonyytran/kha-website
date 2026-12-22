@@ -22,6 +22,7 @@
 - **New bout**: add it to the top of `bouts` in `src/data/fights.ts`. Totals, title counts, running records and the number of bouts in Melbourne (Home) are calculated from that list, and the fight history on Record is built from it. Leave out `rounds`, `weight` or `photo` if not confirmed.
 - **Home page story**: `chapters` in `src/pages/Home/sections/Story.tsx`. Each chapter needs a photo that fades to black at its edges.
 - **Titles, honours and career facts**: `src/pages/About/About.tsx`. Won titles also appear in the home page hero and story, in the descriptions in `src/data/site.ts` and `index.html`, and in the structured data in `index.html`.
+- **Fight night clip**: `fight-night.mp4` and `fight-night-poster.webp` in `public/video/`, on About. It downloads only when someone presses play.
 - **Sponsors**: `src/data/sponsors.ts`. All sponsors are equal, with no tiers. Logos are white on transparent in a 480x240 frame, SVG where there is one and WebP otherwise, and are turned black in CSS. Size each so its width times its height is about 200x200, and no wider than 440. If the number of sponsors changes, check that the last row on Sponsors is still full (`Sponsors.css`). A sponsor without a logo is shown as text. What sponsors can get is described as a possibility, never a promise.
 - **Social links, email, page titles and descriptions**: `src/data/site.ts`. Icons are paired with links in `src/data/channels.ts`.
 - **Training details**: `training` in `src/data/site.ts`. Add `mapUrl` and `duration` once Kha confirms them, and they appear on their own.
@@ -47,9 +48,9 @@
 
 ## Design
 - The site is lit like a fight night. The hero is bright, the lights cut to black, then each chapter comes up out of the dark. Sections are full-width blocks of light, black or blue.
-- Colours: black `#000`, light `#eef0f3`, Northern Boxing Academy blue `#0270c2`. `--blue-on-black` is for blue text on black.
+- Colours: black `#000`, light `#eef0f3`, Northern Boxing Academy blue `#0270c2`. `--blue-on-black` is for blue text on black, and `--blue-on-light` for small blue text on light.
 - Type: Archivo only. `.display` is extra condensed, heavy and uppercase. Body text is regular width and sentence case.
-- Kha is cut out of his photos so type can pass behind him (`kha-front.webp`, `kha-back.webp`). Avoid placing a cutout on flat colour without light around it. Other photos are darkened so their edges reach pure black.
+- Kha is cut out of his hero photo so type can pass behind him (`kha-front.webp`). Avoid placing a cutout on flat colour without light around it. Other photos are darkened so their edges reach pure black.
 - Career headlines on Home sit on a soft pool of dark (`.chapter__shade`), set per chapter and layout in `Story.css`. Keep every headline above 3:1 without the pool being noticeable.
 - On phones the home page hero has its own layout and timing (`PHONE` in `src/lib/motion.ts`): Kha stands below the lettering, never over it.
 - The Northern Boxing Academy and training sections put text and media side by side, never overlapping, and are only as tall as their content. Both are plain layouts without scroll scenes. Headings there are sized to fill their column (`cqi`).
