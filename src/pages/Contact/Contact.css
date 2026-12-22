@@ -34,7 +34,7 @@
   padding-block: 1.125rem;
   border-top: 1px solid #ffffff40;
   text-decoration: none;
-  transition: color 0.2s, padding 0.35s var(--ease);
+  transition: color var(--hover), padding var(--hover) var(--ease);
 }
 
 .contact__channels a:hover {

@@ -28,7 +28,7 @@
     100% 100%,
     calc(100% - var(--panel) - var(--slant)) 100%
   );
-  transition: clip-path 0.45s var(--ease);
+  transition: clip-path var(--hover) var(--ease);
 }
 
 .sponsor-button__label {
@@ -43,7 +43,7 @@
   height: 2.25rem;
   margin-right: 1.75rem;
   stroke-width: 1.75;
-  transition: transform 0.45s var(--ease);
+  transition: transform var(--hover) var(--ease);
 }
 
 .sponsor-button:hover::before,

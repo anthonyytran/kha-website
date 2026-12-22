@@ -1,0 +1,138 @@
+/* Four layers: the arena, the ring, Kha, then the text.
+   The arena and ring are one 3D scene in two images, so they share a frame. */
+.ring-corner {
+  --height: max(38rem, min(100svh, 60vw));
+  --frame: max(100vw, var(--height) * 1.6);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: var(--height);
+  padding: clamp(4rem, 6vw, 7rem) var(--gutter);
+  overflow: hidden;
+}
+
+.ring-corner__arena,
+.ring-corner__ring {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -1.5vw; /* spare width for the layers to shift with the mouse */
+  width: calc(var(--frame) + 3vw);
+  aspect-ratio: 8 / 5;
+  translate: calc(var(--x, 0) * var(--far)) calc(-50% + var(--y, 0) * var(--far) / 2);
+}
+
+.ring-corner__arena {
+  --far: 0.7vw;
+}
+
+.ring-corner__ring {
+  --far: -0.3vw;
+}
+
+.ring-corner__arena img,
+.ring-corner__ring img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Darkens the ropes behind the text, and the bottom edge into the footer */
+.ring-corner__ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #00040cd9 8%, #00040c00 52%),
+    linear-gradient(#0000 74%, #000 97%);
+}
+
+.ring-corner__kha {
+  --far: -1vw;
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 63.5%;
+  height: 89%;
+  aspect-ratio: 833 / 1403;
+  translate: calc(var(--x, 0) * var(--far)) 0;
+}
+
+/* Fades out before the photo ends, partway down his trunks */
+.ring-corner__kha img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  mask-image: linear-gradient(#000 80%, #0000 98%);
+}
+
+.ring-corner__text {
+  display: grid;
+  justify-items: start;
+  gap: 1.75rem;
+}
+
+.ring-corner .display {
+  font-size: min(12.2vw, 20rem);
+}
+
+.ring-corner__line {
+  display: block;
+}
+
+.ring-corner .button:not(.button--quiet) {
+  background: #fff;
+  color: var(--black);
+}
+
+.ring-corner .button:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Tall windows: the text sits under the lights and Kha stands below it */
+@media (max-aspect-ratio: 1/1) {
+  .ring-corner {
+    --scene: min(135vw, 66svh); /* height of the ring */
+    --frame: calc(var(--scene) * 1.6);
+    display: block;
+    min-height: 0;
+    padding-block: clamp(4.5rem, 14vw, 7rem) calc(var(--scene) * 0.9);
+  }
+
+  .ring-corner__arena {
+    inset: 0 -3vw;
+    width: auto;
+    aspect-ratio: auto;
+    translate: none;
+  }
+
+  .ring-corner__arena img {
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  /* Puts the corner post near the left edge, as long as the ropes reach the right one */
+  .ring-corner__ring {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: max(24vw - var(--frame) * 0.5675, 100vw - var(--frame));
+    width: var(--frame);
+    translate: none;
+  }
+
+  .ring-corner__ring::after {
+    background: linear-gradient(#0000 74%, #000 97%);
+  }
+
+  .ring-corner__kha {
+    left: auto;
+    right: calc(50vw - var(--scene) * 0.42);
+    height: calc(var(--scene) * 0.9);
+    translate: none;
+  }
+
+  .ring-corner .display {
+    font-size: min(23vw, 11rem);
+  }
+}

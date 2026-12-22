@@ -16,6 +16,7 @@
   --nav-height: 5rem;
 
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --hover: 0.22s; /* every button and link */
 }
 
 *,
@@ -131,7 +132,7 @@ p {
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color var(--hover), color var(--hover);
 }
 
 .button svg {

@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import RouteEffects from "./components/RouteEffects/RouteEffects";
@@ -25,8 +25,9 @@ const Main = () => {
   );
 };
 
+/** Needs a router around it: one for the browser in main.tsx, one for the build in prerender.tsx. */
 const App = () => (
-  <BrowserRouter>
+  <>
     <a className="skip-link" href="#main">
       Skip to content
     </a>
@@ -34,7 +35,7 @@ const App = () => (
     <Navbar />
     <Main />
     <Footer />
-  </BrowserRouter>
+  </>
 );
 
 export default App;

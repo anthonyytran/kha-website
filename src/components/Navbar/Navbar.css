@@ -33,9 +33,21 @@
   transform: translateY(-101%);
 }
 
-.navbar__logo img {
+/* The padding makes it easier to tap. The margin keeps the mark on the gutter. */
+.navbar__logo {
+  margin-left: -0.5rem;
+  padding: 0.5rem;
+  transition: opacity var(--hover);
+}
+
+.navbar__logo:hover {
+  opacity: 0.6;
+}
+
+.navbar__logo svg {
+  display: block;
   width: auto;
-  height: 3.25rem;
+  height: 30px;
 }
 
 .navbar__links {
@@ -50,7 +62,7 @@
   font-size: 1.0625rem;
   font-weight: 550;
   text-decoration: none;
-  transition: background-size 0.35s var(--ease);
+  transition: background-size var(--hover) var(--ease);
 }
 
 .navbar__links a:hover,
@@ -138,6 +150,10 @@
 }
 
 @media (min-width: 700px) {
+  .navbar__logo svg {
+    height: 34px;
+  }
+
   .navbar__links {
     display: flex;
   }

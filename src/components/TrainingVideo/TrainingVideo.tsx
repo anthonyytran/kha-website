@@ -1,17 +1,24 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import "./TrainingVideo.css";
+import { MOTION_OK } from "../../lib/motion";
 
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const FADE_OUT = 1.55; // seconds. The clip fades to black after this.
-
-/** Silent training loop. Starts paused for people who ask for less motion. */
+/**
+ * Silent training loop. Starts paused for people who ask for less motion.
+ * To change the clip, replace the file: any upright video fits the same frame.
+ */
 const TrainingVideo = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [autoPlay] = useState(() => !prefersReducedMotion());
-  const [isPlaying, setIsPlaying] = useState(autoPlay);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  // Set here and not in the markup, because the saved page can't know the
+  // visitor's motion setting. The browser rests the video while it is off screen.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !window.matchMedia(MOTION_OK).matches) return;
+    video.autoplay = true;
+    video.load();
+  }, []);
 
   const toggle = () => {
     const video = videoRef.current;
@@ -28,17 +35,14 @@ const TrainingVideo = () => {
     <div className="training-video">
       <video
         ref={videoRef}
-        src="/video/kha-vid.mp4#t=0.7"
+        src="/video/kha-vid.mp4"
         width={360}
         height={640}
-        autoPlay={autoPlay}
+        preload="metadata"
         loop
         muted
         playsInline
         aria-label="Kha throwing punches on the pads in the ring"
-        onTimeUpdate={({ currentTarget }) => {
-          if (currentTarget.currentTime > FADE_OUT) currentTarget.currentTime = 0;
-        }}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />

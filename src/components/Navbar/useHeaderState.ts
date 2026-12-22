@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-
-export type Theme = "light" | "dark" | "blue";
+import { pages, type Theme } from "../../data/site";
 
 const HEADER_MIDDLE = 40; // px from the top of the window
 
@@ -18,11 +17,11 @@ const themeUnderHeader = () => {
 
 /** Matches the header to the scene below it, and hides it while scrolling down. */
 export const useHeaderState = (pathname: string) => {
-  const [state, setState] = useState({
-    theme: "dark" as Theme,
+  const [state, setState] = useState(() => ({
+    theme: (pages.find(({ path }) => path === pathname) ?? pages[0]).opensOn,
     hidden: false,
     atTop: true,
-  });
+  }));
 
   useEffect(() => {
     let lastY = window.scrollY;

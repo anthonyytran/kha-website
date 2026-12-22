@@ -4,8 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Font files can arrive after the scenes are measured
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
+// Font files can arrive after the scenes are measured. The build has no document.
+if (typeof document !== "undefined") {
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}
 
 /** Every scroll scene sits behind this query, so without it pages are plain and static. */
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";

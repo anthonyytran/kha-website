@@ -20,7 +20,8 @@
     </script>
     <!-- End Google Analytics -->
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,9 +32,6 @@
     
     <!-- Description: Enticing summary for search results. Include keywords naturally. -->
     <meta name="description" content="Official website of Kha Lu, professional boxer from Melbourne and two-time Australian champion. Fight record, sponsorship and training." /> 
-    
-    <!-- Keywords: Less important for Google now, but can provide context. Keep brief. -->
-    <meta name="keywords" content="Kha Lu, professional boxer, Melbourne boxer, Australian champion, minimumweight, Northern Boxing Academy" /> 
     
     <meta name="author" content="Kha Lu" />
 
@@ -68,9 +66,15 @@
       "jobTitle": "Professional Boxer",
       "sameAs": [
         "https://www.instagram.com/_khalu/",
-        "https://www.tiktok.com/@_kha.lu"
+        "https://www.tiktok.com/@_kha.lu",
+        "https://boxrec.com/en/box-pro/1048076"
       ],
-      "nationality": "Australian",
+      "homeLocation": { "@type": "City", "name": "Melbourne" },
+      "affiliation": { "@type": "Organization", "name": "Northern Boxing Academy" },
+      "award": [
+        "Australian light flyweight title, April 2025",
+        "Australian minimumweight title, December 2025"
+      ],
       "knowsAbout": ["Boxing"],
       "image": "https://khalu.com.au/og.jpg",
       "description": "Professional boxer from Melbourne and two-time Australian champion.",
@@ -82,6 +86,11 @@
     </script>
     <!-- === End SEO Meta Tags === -->
     
+    <!-- Each page opens at the top, so a refresh must not flash the old position first -->
+    <script>
+      history.scrollRestoration = 'manual';
+    </script>
+
     <!-- GitHub Pages SPA Redirect Script (Keep as is) -->
     <script type="text/javascript">
       (function(l) {
