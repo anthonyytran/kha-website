@@ -19,7 +19,7 @@
 - `npm run deploy` builds and publishes to the live site.
 
 ## Updating Content
-- **New bout**: add it to the top of `bouts` in `src/data/fights.ts`. Totals and running records are calculated from that list. Leave out `rounds`, `weight` or `photo` if not confirmed.
+- **New bout**: add it to the top of `bouts` in `src/data/fights.ts`. Totals, title counts and running records are calculated from that list, and the fight history on Record is built from it. Leave out `rounds`, `weight` or `photo` if not confirmed.
 - **Home page story**: `chapters` in `src/pages/Home/sections/Story.tsx`. Each chapter needs a photo that fades to black at its edges.
 - **Titles, honours and career facts**: `src/pages/About/About.tsx`. Won titles also appear in the home page hero and story, in the descriptions in `src/data/site.ts` and `index.html`, and in the structured data in `index.html`.
 - **Sponsors**: `src/data/sponsors.ts`. All sponsors are equal, with no tiers. Logos are white on transparent, 480x240 WebP, and are turned black in CSS. A sponsor without a logo is shown as text. What sponsors can get is described as a possibility, never a promise.
@@ -34,14 +34,14 @@
 - `src/main.tsx`: takes over the saved HTML if it belongs to the current address, otherwise draws the page from scratch.
 - `src/data/`: all shared content.
 - `src/assets/`: `photos/`, `ring/` (the 3D ring on Sponsors, saved as still images), `sponsors/`.
-- `src/lib/`: `motion.ts` (GSAP setup and the reduced motion query), `smoothScroll.ts` (Lenis), `pointerDepth.ts` (layers that shift with the mouse).
+- `src/lib/`: `motion.ts` (GSAP setup and the reduced motion query), `smoothScroll.ts` (Lenis), `scrollHistory.ts` (where each page was left, for back and forward), `pointerDepth.ts` (layers that shift with the mouse).
 - `src/components/`
   - `Navbar`: takes its colours from the `data-theme` of the section beneath it and hides on scroll down. Native `<dialog>` menu on small screens.
-  - `Footer`: platform links with logos. They are left out on Contact, which already lists them.
+  - `Footer`: KL mark, platform links, page links and Back to top. Contact gets a compact version without the platform links, which it already lists.
   - `SponsorButton`: the main action, used on Home. Everything else uses `.button`.
   - `RecordLink`: the "See every fight" button on Home and About.
   - `Monogram`, `SponsorLogo`, `TrainingVideo`, `Icons`.
-  - `RouteEffects`: scroll position, page title, description and canonical URL on route change.
+  - `RouteEffects`: scroll position (new visits open at the top, back and forward return to where the page was left), page title, description and canonical URL on route change.
 - `src/pages/`: one folder per route. Home is split into `sections/`.
 - `src/index.css`: design tokens, base styles and shared classes (`.display`, `.section`, `.actions`, `.button`).
 
@@ -52,11 +52,12 @@
 - Kha is cut out of his photos so type can pass behind him (`kha-front.webp`, `kha-back.webp`). `kha-back-lit.webp` is the same photo relit in blue for the Northern Boxing Academy scene, with `haze.webp` behind it. Avoid placing a cutout on flat colour without light around it. Other photos are darkened so their edges reach pure black.
 - Career headlines on Home sit on a soft pool of dark (`.chapter__shade`), set per chapter and layout in `Story.css`. Keep every headline above 3:1 without the pool being noticeable.
 - Buttons and links change over `--hover`.
-- On the record page a win is lit, a loss is grey and blue marks a title fight.
+- On the record page blue marks a win or a title, and a loss is grey. Each bout is a `<details>` row, so it works from the keyboard, without JavaScript and in the saved HTML.
 
 ## Motion
 - Put every scroll scene inside `gsap.matchMedia()` with `MOTION_OK`, and its sticky layout inside `@media (prefers-reduced-motion: no-preference)`. Without motion each page must still read as a plain page.
 - Use sticky positioning for held scenes, not ScrollTrigger pinning.
+- Never tie text or lights going out to the scroll position, because a visitor can stop halfway and see nothing. On Home, scrolling picks the career chapter and the change then plays by itself.
 
 ## Notes
 - Never publish a title, statistic or date that cannot be confirmed. BoxRec is the source for bouts.
