@@ -37,7 +37,7 @@ const chapters = [
   {
     id: "again",
     date: "December 2025",
-    title: ["He lost it,", "then won another"],
+    title: ["Down a division,", "champion again"],
     text: "Simon Za Thang took the belt that August. By December Kha had dropped a division and won the Australian minimumweight title.",
     photo: { src: sparring, width: 655, height: 830 },
     alt: "Kha looks over a tight guard while sparring",

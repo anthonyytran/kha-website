@@ -2,13 +2,13 @@ import { useRef } from "react";
 import "./Backers.css";
 import SponsorButton from "../../../components/SponsorButton/SponsorButton";
 import SponsorLogo from "../../../components/SponsorLogo/SponsorLogo";
+import { career } from "../../../data/fights";
 import { sponsors } from "../../../data/sponsors";
 import { gsap, MOTION_OK, useGSAP } from "../../../lib/motion";
 
-const third = Math.ceil(sponsors.length / 3);
-const rows = [0, 1, 2].map((row) =>
-  sponsors.slice(row * third, (row + 1) * third)
-);
+// Three rows, as even as possible
+const cut = (row: number) => Math.round((row * sponsors.length) / 3);
+const rows = [0, 1, 2].map((row) => sponsors.slice(cut(row), cut(row + 1)));
 
 /** The house lights come up. Rows of logos slide past each other with the scroll. */
 const Backers = () => {
@@ -44,7 +44,7 @@ const Backers = () => {
 
   return (
     <section className="backers" ref={scene} data-theme="light">
-      <h2 className="display">{sponsors.length} businesses in his corner</h2>
+      <h2 className="display">Backed by {sponsors.length}&nbsp;businesses</h2>
       <div className="backers__rows">
         {rows.map((row, index) => (
           <ul key={index} className="backers__row">
@@ -58,8 +58,8 @@ const Backers = () => {
       </div>
       <div className="backers__text">
         <p>
-          Support covers camps, medicals, travel and everything else it takes to
-          fight at this level.
+          Kha has fought {career.inMelbourne} of his {career.bouts} professional
+          bouts at home in Melbourne.
         </p>
         <SponsorButton />
       </div>
