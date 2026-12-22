@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import "./About.css";
 import belt from "../../assets/photos/belt.webp";
 import khaBack from "../../assets/photos/kha-back.webp";
+import RecordLink from "../../components/RecordLink/RecordLink";
 import { fights } from "../../data/fights";
 
 const debut = fights[fights.length - 1];
@@ -25,12 +25,17 @@ const About = () => (
   <>
     <section className="about-head" data-theme="light">
       <div className="about-head__text">
-        <h1 className="display">He started young</h1>
+        <h1 className="display">From Melbourne to the world stage</h1>
         <p>
-          Kha Lu came to boxing with a passion for the sport and a determination
-          to push past his limits. He has trained under some of the best coaches
-          and faced talented fighters at home and overseas.
+          Kha Lu made his professional debut in March 2022. Seven consecutive
+          victories earned him a shot at the IBO world minimumweight title in the
+          Philippines, just eight fights into his professional career.
         </p>
+        <p>
+          In 2025, he became a two-division Australian champion, capturing the
+          light flyweight and minimumweight titles eight months apart.
+        </p>
+        <p>Today, Kha fights out of Northern Boxing Academy in Melbourne.</p>
       </div>
       <img
         src={khaBack}
@@ -73,9 +78,7 @@ const About = () => (
             </li>
           ))}
         </ul>
-        <Link to="/record" className="button">
-          See every fight
-        </Link>
+        <RecordLink />
       </div>
     </section>
   </>

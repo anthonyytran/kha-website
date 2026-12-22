@@ -34,7 +34,8 @@ const Footer = () => {
             ))}
           </ul>
         </nav>
-        <p>&copy; {new Date().getFullYear()} Kha Lu</p>
+        {/* The saved page can be from last year, which is fine */}
+        <p suppressHydrationWarning>&copy; {new Date().getFullYear()} Kha Lu</p>
       </div>
     </footer>
   );

@@ -8,7 +8,7 @@
 }
 
 .about-head .display {
-  font-size: min(23vw, 12rem, 34svh);
+  font-size: min(13.4vw, 22svh);
 }
 
 .about-head__text p {
@@ -84,9 +84,9 @@
   }
 
   .about-head .display {
-    max-width: 3.6em;
+    max-width: 5.6em;
     margin-bottom: 2rem;
-    font-size: clamp(6rem, min(15vw, 25svh), 20rem);
+    font-size: min(8.6vw, 13.5svh);
   }
 
   .about-head__text p {

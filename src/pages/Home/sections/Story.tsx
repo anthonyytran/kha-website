@@ -4,6 +4,7 @@ import belt from "../../../assets/photos/belt.webp";
 import sparring from "../../../assets/photos/sparring.webp";
 import victory from "../../../assets/photos/victory.webp";
 import weighIn from "../../../assets/photos/weigh-in.webp";
+import RecordLink from "../../../components/RecordLink/RecordLink";
 import { gsap, MOTION_OK, useGSAP } from "../../../lib/motion";
 
 // Every photo fades to pure black at its edges, so it lifts out of the stage
@@ -71,7 +72,12 @@ const Story = () => {
           const lightsDown = start + CHANGE + HOLD;
 
           timeline
-            .fromTo(part(".chapter__photo"), { opacity: 0 }, { opacity: 1 }, start)
+            .fromTo(
+              part(".chapter__photo, .chapter__shade"),
+              { opacity: 0 },
+              { opacity: 1 },
+              start
+            )
             .fromTo(
               part(".chapter__photo img"),
               { scale: 1.12 },
@@ -92,9 +98,22 @@ const Story = () => {
               start
             );
 
-          if (index === all.length - 1) return;
+          if (index === all.length - 1) {
+            // Hidden as well as clear, so it can't be clicked before it shows
+            timeline.fromTo(
+              part(".chapter__link"),
+              { autoAlpha: 0 },
+              { autoAlpha: 1 },
+              start + 0.3
+            );
+            return;
+          }
           timeline
-            .to(part(".chapter__photo, .chapter__note"), { opacity: 0 }, lightsDown)
+            .to(
+              part(".chapter__photo, .chapter__shade, .chapter__note"),
+              { opacity: 0 },
+              lightsDown
+            )
             .to(
               part(".chapter__line > span"),
               { yPercent: -120, stagger: 0.06, ease: "power2.in" },
@@ -109,13 +128,14 @@ const Story = () => {
   return (
     <section className="story" ref={scene} data-theme="dark" aria-label="His career so far">
       <div className="story__stage">
-        {chapters.map(({ id, date, title, text, photo, alt }) => (
+        {chapters.map(({ id, date, title, text, photo, alt }, index) => (
           <article key={id} className={`chapter chapter--${id}`}>
             <div className="chapter__photo">
               <img {...photo} alt={alt} loading="lazy" />
             </div>
             <div className="chapter__text">
               <h2 className="chapter__title display">
+                <span className="chapter__shade" />
                 {title.map((line) => (
                   <span key={line} className="chapter__line">
                     <span>{line} </span>
@@ -125,6 +145,11 @@ const Story = () => {
               <div className="chapter__note">
                 <p className="chapter__date">{date}</p>
                 <p>{text}</p>
+                {index === chapters.length - 1 && (
+                  <div className="chapter__link">
+                    <RecordLink />
+                  </div>
+                )}
               </div>
             </div>
           </article>

@@ -2,10 +2,10 @@ import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import "./Navbar.css";
-import logo from "../../assets/brand/logo.webp";
-import logoOnLight from "../../assets/brand/logo-on-light.webp";
 import { channels, linkProps } from "../../data/channels";
 import { pages } from "../../data/site";
+import { jumpTo } from "../../lib/smoothScroll";
+import Monogram from "../Monogram/Monogram";
 import { useHeaderState } from "./useHeaderState";
 
 const Navbar = () => {
@@ -29,13 +29,14 @@ const Navbar = () => {
         atTop ? "" : " navbar--solid"
       }`}
     >
-      <Link to="/" className="navbar__logo">
-        <img
-          src={theme === "light" ? logoOnLight : logo}
-          alt="Kha Lu, home"
-          width={480}
-          height={250}
-        />
+      <Link
+        to="/"
+        className="navbar__logo"
+        aria-label="Kha Lu, home"
+        // Already home, so there is no page change to scroll back up
+        onClick={() => pathname === "/" && jumpTo(0)}
+      >
+        <Monogram />
       </Link>
 
       <nav className="navbar__links" aria-label="Main">

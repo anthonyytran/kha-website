@@ -27,8 +27,51 @@
 
 @media (max-aspect-ratio: 1/1) {
   .chapter__title {
-    font-size: clamp(3.25rem, 14.5vw, 9rem);
+    font-size: clamp(2.75rem, 14.5vw, 9rem);
   }
+}
+
+/* Phones held sideways */
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .chapter__title {
+    font-size: 15svh;
+  }
+}
+
+/* A soft pool of dark behind the headline, for when it crosses skin or the belt.
+   It fades to nothing before its own edge, so it never shows as a shape.
+   Each chapter sets it per layout, in ems of the headline: --shade is the
+   strength, x and y the centre from the headline's top left, width and height
+   the reach either side of that. */
+.chapter__title {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.chapter__shade {
+  --reach: 4em; /* always further than the pool itself */
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--reach) * -1);
+  pointer-events: none;
+  background: radial-gradient(
+    var(--shade-width, 4em) var(--shade-height, 1.7em) at
+      calc(var(--reach) + var(--shade-x, 2.5em))
+      calc(var(--reach) + var(--shade-y, 0.85em)),
+    rgb(0 0 0 / var(--shade, 0)),
+    rgb(0 0 0 / calc(var(--shade, 0) * 0.94)) 25%,
+    rgb(0 0 0 / calc(var(--shade, 0) * 0.77)) 45%,
+    rgb(0 0 0 / calc(var(--shade, 0) * 0.5)) 62%,
+    rgb(0 0 0 / calc(var(--shade, 0) * 0.24)) 77%,
+    rgb(0 0 0 / calc(var(--shade, 0) * 0.07)) 90%,
+    #0000
+  );
+}
+
+.chapter__link {
+  margin-top: 1.25rem;
+  pointer-events: auto; /* the stage around it lets clicks through */
 }
 
 .chapter__line {
@@ -120,8 +163,46 @@
   }
 }
 
+/* Tall windows: the first line of a headline can reach the foot of the photo */
+@media (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .chapter {
+    --shade: 0.5;
+    --shade-x: 2.2em;
+    --shade-y: 0.5em;
+    --shade-width: 4em;
+    --shade-height: 1.3em;
+  }
+
+  .chapter--world-title {
+    --shade: 0.6;
+  }
+}
+
+/* The smallest phones: this photo moves up so the headline misses their faces */
+@media (max-aspect-ratio: 1/1) and (max-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .chapter--world-title .chapter__photo {
+    height: 48%;
+  }
+}
+
 /* Wide windows: photo on one side, words across it */
 @media (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .chapter--world-title {
+    --shade: 0.68;
+    --shade-x: 5.2em;
+    --shade-y: 0.9em;
+    --shade-width: 5.4em;
+    --shade-height: 1.75em;
+  }
+
+  .chapter--champion {
+    --shade: 0.62;
+    --shade-x: 2.9em;
+    --shade-y: 0.85em;
+    --shade-width: 3.2em;
+    --shade-height: 1.5em;
+  }
+
   .chapter__photo {
     inset: 0;
     height: 100%;
@@ -148,12 +229,19 @@
     object-position: 8% 50%;
   }
 
-  .chapter--champion .chapter__text {
+  .chapter--champion .chapter__title {
+    margin-left: auto;
     text-align: right;
   }
 
   .chapter--champion .chapter__note {
     margin-left: auto;
-    text-align: left;
+  }
+}
+
+/* Wider still, the photo slides out from under the headline */
+@media (min-aspect-ratio: 16/9) and (prefers-reduced-motion: no-preference) {
+  .chapter--champion {
+    --shade-x: 1.5em;
   }
 }
