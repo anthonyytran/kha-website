@@ -25,7 +25,7 @@
 - **Sponsors**: `src/data/sponsors.ts`. All sponsors are equal, with no tiers. Logos are white on transparent in a 480x240 frame, SVG where there is one and WebP otherwise, and are turned black in CSS. Size each so its width times its height is about 200x200, and no wider than 440. If the number of sponsors changes, check that the last row on Sponsors is still full (`Sponsors.css`). A sponsor without a logo is shown as text. What sponsors can get is described as a possibility, never a promise.
 - **Social links, email, page titles and descriptions**: `src/data/site.ts`. Icons are paired with links in `src/data/channels.ts`.
 - **Training details**: `training` in `src/data/site.ts`. Add `mapUrl` and `duration` once Kha confirms them, and they appear on their own.
-- **Training video**: replace `public/video/kha-vid.mp4` with any upright clip. The current file already blends its end into its start, so it loops without a jump.
+- **Training video**: replace `kha-training.mp4` and `kha-training-poster.webp` in `public/video/` together, with any silent upright clip and a still from it.
 - **Logo**: the KL mark is `src/components/Monogram/`. The icons in `public/` use the same path on blue: `favicon.svg`, `favicon.ico` (16 and 32px), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. When they change, raise `?v=` in `index.html` and `site.webmanifest`.
 
 ## Project Structure
@@ -49,9 +49,11 @@
 - The site is lit like a fight night. The hero is bright, the lights cut to black, then each chapter comes up out of the dark. Sections are full-width blocks of light, black or blue.
 - Colours: black `#000`, light `#eef0f3`, Northern Boxing Academy blue `#0270c2`. `--blue-on-black` is for blue text on black.
 - Type: Archivo only. `.display` is extra condensed, heavy and uppercase. Body text is regular width and sentence case.
-- Kha is cut out of his photos so type can pass behind him (`kha-front.webp`, `kha-back.webp`). `kha-back-lit.webp` is the same photo relit in blue for the Northern Boxing Academy scene, with `haze.webp` behind it. Avoid placing a cutout on flat colour without light around it. Other photos are darkened so their edges reach pure black.
+- Kha is cut out of his photos so type can pass behind him (`kha-front.webp`, `kha-back.webp`). Avoid placing a cutout on flat colour without light around it. Other photos are darkened so their edges reach pure black.
 - Career headlines on Home sit on a soft pool of dark (`.chapter__shade`), set per chapter and layout in `Story.css`. Keep every headline above 3:1 without the pool being noticeable.
-- On phones the home page hero and Northern Boxing Academy section have their own layout and timing (`PHONE` in `src/lib/motion.ts`): Kha stands below the lettering, never over it, and the academy section is only as tall as its content.
+- On phones the home page hero has its own layout and timing (`PHONE` in `src/lib/motion.ts`): Kha stands below the lettering, never over it.
+- The Northern Boxing Academy and training sections put text and media side by side, never overlapping, and are only as tall as their content. Both are plain layouts without scroll scenes. Headings there are sized to fill their column (`cqi`).
+- `kha-back-lit.webp`, `haze.webp` and `public/video/kha-vid.mp4` are the previous gym and training media. They are unused, and kept until permission for the new photo and clip is confirmed.
 - Buttons and links change over `--hover`.
 - On the record page blue marks a win or a title, and a loss is grey. Each bout is a `<details>` row, so it works from the keyboard, without JavaScript and in the saved HTML.
 

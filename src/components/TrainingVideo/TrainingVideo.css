@@ -1,8 +1,7 @@
-/* Never wider than the clip itself, so it isn't stretched on large screens */
 .training-video {
   position: relative;
   width: 100%;
-  max-width: 22.5rem;
+  max-width: 27rem;
   aspect-ratio: 9 / 16;
   background: var(--black);
 }
