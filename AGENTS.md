@@ -26,10 +26,10 @@
 - **Social links, email, page titles and descriptions**: `src/data/site.ts`. Icons are paired with links in `src/data/channels.ts`.
 - **Training details**: `training` in `src/data/site.ts`. Add `mapUrl` and `duration` once Kha confirms them, and they appear on their own.
 - **Training video**: replace `public/video/kha-vid.mp4` with any upright clip. The current file already blends its end into its start, so it loops without a jump.
-- **Logo**: the KL mark is `src/components/Monogram/`. `public/favicon.svg`, `favicon.png` and `apple-touch-icon.png` use the same path.
+- **Logo**: the KL mark is `src/components/Monogram/`. The icons in `public/` use the same path on blue: `favicon.svg`, `favicon.ico` (16 and 32px), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. When they change, raise `?v=` in `index.html` and `site.webmanifest`.
 
 ## Project Structure
-- `public/`: `404.html` (GitHub Pages redirect for paths with no file), `CNAME`, icons, `og.jpg` share image, training video.
+- `public/`: `404.html` (GitHub Pages redirect for paths with no file), `CNAME`, icons, `site.webmanifest` (Android icons), `og.jpg` share image, training video.
 - `vite.config.ts`: the `page-html` plugin writes an HTML file per page (`dist/about.html` and so on), `sitemap.xml` and `robots.txt` from `pages` in `src/data/site.ts`. Each file holds the page's full content, drawn by a second build of the app (`src/prerender.tsx`).
 - `src/main.tsx`: takes over the saved HTML if it belongs to the current address, otherwise draws the page from scratch.
 - `src/data/`: all shared content.
