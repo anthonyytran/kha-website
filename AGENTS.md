@@ -19,10 +19,10 @@
 - `npm run deploy` builds and publishes to the live site.
 
 ## Updating Content
-- **New bout**: add it to the top of `bouts` in `src/data/fights.ts`. Totals, title counts and running records are calculated from that list, and the fight history on Record is built from it. Leave out `rounds`, `weight` or `photo` if not confirmed.
+- **New bout**: add it to the top of `bouts` in `src/data/fights.ts`. Totals, title counts, running records and the number of bouts in Melbourne (Home) are calculated from that list, and the fight history on Record is built from it. Leave out `rounds`, `weight` or `photo` if not confirmed.
 - **Home page story**: `chapters` in `src/pages/Home/sections/Story.tsx`. Each chapter needs a photo that fades to black at its edges.
 - **Titles, honours and career facts**: `src/pages/About/About.tsx`. Won titles also appear in the home page hero and story, in the descriptions in `src/data/site.ts` and `index.html`, and in the structured data in `index.html`.
-- **Sponsors**: `src/data/sponsors.ts`. All sponsors are equal, with no tiers. Logos are white on transparent, 480x240 WebP, and are turned black in CSS. A sponsor without a logo is shown as text. What sponsors can get is described as a possibility, never a promise.
+- **Sponsors**: `src/data/sponsors.ts`. All sponsors are equal, with no tiers. Logos are white on transparent in a 480x240 frame, SVG where there is one and WebP otherwise, and are turned black in CSS. Size each so its width times its height is about 200x200, and no wider than 440. If the number of sponsors changes, check that the last row on Sponsors is still full (`Sponsors.css`). A sponsor without a logo is shown as text. What sponsors can get is described as a possibility, never a promise.
 - **Social links, email, page titles and descriptions**: `src/data/site.ts`. Icons are paired with links in `src/data/channels.ts`.
 - **Training details**: `training` in `src/data/site.ts`. Add `mapUrl` and `duration` once Kha confirms them, and they appear on their own.
 - **Training video**: replace `public/video/kha-vid.mp4` with any upright clip. The current file already blends its end into its start, so it loops without a jump.

@@ -6,7 +6,7 @@ import { email, instagram, sponsorEmailUrl, tiktok } from "../../data/site";
 
 const enquiries = [
   { name: "Train with Kha", action: "Message on Instagram", url: instagram.url },
-  { name: "Sponsorships", action: "Email Kha", url: sponsorEmailUrl },
+  { name: "Sponsor Kha", action: "Email Kha", url: sponsorEmailUrl },
 ];
 
 const Contact = () => (

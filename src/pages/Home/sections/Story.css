@@ -30,6 +30,11 @@
   .chapter__title {
     font-size: clamp(2.75rem, 14.5vw, 9rem);
   }
+
+  /* Small enough for each half to stay on one line */
+  .chapter--again .chapter__title {
+    font-size: min(13.5vw, 9rem);
+  }
 }
 
 /* Phones held sideways */
@@ -174,6 +179,14 @@
     --shade-height: 1.3em;
   }
 
+  .chapter--again {
+    --shade: 0.68;
+    --shade-x: 4em;
+    --shade-y: 0.8em;
+    --shade-width: 4.6em;
+    --shade-height: 1.8em;
+  }
+
   .chapter--world-title {
     --shade: 0.6;
   }
@@ -188,6 +201,14 @@
 
 /* Wide windows: photo on one side, words across it */
 @media (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .chapter--again {
+    --shade: 0.6;
+    --shade-x: 5em;
+    --shade-y: 0.9em;
+    --shade-width: 3.6em;
+    --shade-height: 1.7em;
+  }
+
   .chapter--world-title {
     --shade: 0.68;
     --shade-x: 5.2em;

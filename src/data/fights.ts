@@ -195,6 +195,7 @@ export const career = {
   ...totals,
   bouts: bouts.length,
   titleFights: bouts.filter((bout) => bout.title).length,
+  inMelbourne: bouts.filter(({ venue }) => venue.includes("Melbourne")).length,
   // Counted by title, so winning one again to defend it adds nothing
   australianTitles: new Set(
     bouts
