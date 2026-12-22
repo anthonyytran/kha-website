@@ -1,0 +1,66 @@
+.sponsor-button {
+  --panel: 5rem; /* width of the black end */
+  --slant: 1.25rem;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.25rem;
+  height: 4.75rem;
+  padding-left: 1.625rem;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  /* The same cut at both ends, like the lettering in the academy's logo */
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.sponsor-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1; /* above the blue, below the label and the focus ring */
+  inset: 0;
+  background: var(--black);
+  clip-path: polygon(
+    calc(100% - var(--panel)) 0,
+    100% 0,
+    100% 100%,
+    calc(100% - var(--panel) - var(--slant)) 100%
+  );
+  transition: clip-path 0.45s var(--ease);
+}
+
+.sponsor-button__label {
+  font-size: 2.125rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sponsor-button__icon {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 1.75rem;
+  stroke-width: 1.75;
+  transition: transform 0.45s var(--ease);
+}
+
+.sponsor-button:hover::before,
+.sponsor-button:focus-visible::before {
+  clip-path: polygon(
+    calc(var(--slant) * -1) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--slant) * -2) 100%
+  );
+}
+
+.sponsor-button:hover .sponsor-button__icon {
+  transform: scale(1.2);
+}
+
+/* The slanted cut would clip an outline, so focus is drawn inside */
+.sponsor-button:focus-visible {
+  outline-offset: -6px;
+}

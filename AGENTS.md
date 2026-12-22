@@ -1,80 +1,56 @@
 # Repository Summary
 
 ## Overview
-- Single-page React site for boxer Kha Lu, built with Vite and React Router.
-- Routes include Home, About, Record, Sponsors, and Contact with animated page transitions.
-- Content is a mix of JSON data (home/about) and TypeScript data (fight history).
+- Promotional site for professional boxer Kha Lu, live at https://khalu.com.au.
+- Single-page React app with five routes: Home, About, Record, Sponsors, Contact.
+- Main goal: win sponsors. Fans and personal training clients come second.
+- Kha fights out of Northern Boxing Academy. He has left Lionsden, so do not mention it or pick photos that show its branding. The logo in `src/assets/brand/` still includes it and is waiting for a replacement.
 
 ## Tech Stack
-- Runtime: React 18, TypeScript, Vite 5 (ESM).
-- Routing/animation: react-router-dom, framer-motion.
-- UI/UX: lucide-react icons, react-slick carousel + slick-carousel CSS.
-- Forms: EmailJS (@emailjs/browser) for contact form submission.
-- Tooling: ESLint, TypeScript, gh-pages for deployment.
+- React 18, TypeScript, Vite 5 (ESM), react-router-dom, lucide-react icons.
+- GSAP with ScrollTrigger for scroll scenes, Lenis for smooth wheel scrolling.
+- Plain CSS, one file next to each component. No UI or carousel libraries.
+- Self-hosted Archivo from `@fontsource-variable`, using its width axis.
+- Deployed to GitHub Pages with `gh-pages`.
+
+## Commands
+- `npm run dev`, `npm run build`, `npm run preview`
+- `npm run typecheck`, `npm run lint`
+- `npm run deploy` builds and publishes to the live site.
+
+## Updating Content
+- **New bout**: add it to the top of `bouts` in `src/data/fights.ts`. Totals and running records are calculated from that list. Leave out `rounds`, `weight` or `photo` if not confirmed.
+- **Home page story**: `chapters` in `src/pages/Home/sections/Story.tsx`. Each chapter needs a photo that fades to black at its edges.
+- **Titles, honours and career facts**: `src/pages/About/About.tsx`. Won titles also appear in the home page hero and story, and in the descriptions in `src/data/site.ts` and `index.html`.
+- **Sponsors**: `src/data/sponsors.ts`. All sponsors are equal, with no tiers. Logos are white on transparent, 480x240 WebP, and are turned black in CSS. A sponsor without a logo is shown as text.
+- **Social links, email, page titles and descriptions**: `src/data/site.ts`. Icons are paired with links in `src/data/channels.ts`.
+- **Logo**: replace both `logo.webp` (dark backgrounds) and `logo-on-light.webp` (light backgrounds).
 
 ## Project Structure
-- `public/` static assets (404, CNAME, Vite logo, `video/kha-vid.mp4`).
-- `src/`
-  - `assets/` images and icons used across pages and components.
-  - `components/` shared UI blocks (Navbar, Footer, carousels, sections).
-  - `pages/` route-level views (Home, About, Record, Sponsors, Contact).
-  - `data/` TypeScript data modules (fight record list).
-  - `App.tsx` routing + animated transitions.
-  - `main.tsx` app bootstrap.
-  - `index.css` global styles, fonts, CSS variables.
-- `dist/` build output.
-- `index.html`, `vite.config.ts`, `tsconfig*.json`, `eslint.config.js` at repo root.
+- `public/`: `404.html` (GitHub Pages redirect for deep links), `CNAME`, icons, `og.jpg` share image, training video.
+- `src/data/`: all shared content.
+- `src/assets/`: `brand/`, `photos/`, `sponsors/`.
+- `src/lib/`: `motion.ts` (GSAP setup and the reduced motion query), `smoothScroll.ts` (Lenis).
+- `src/components/`
+  - `Navbar`: takes its colours from the `data-theme` of the section beneath it and hides on scroll down. Native `<dialog>` menu on small screens.
+  - `Footer`: platform links with logos. They are left out on Contact, which already lists them.
+  - `SponsorButton`: the main action, used on Home. Everything else uses `.button`.
+  - `SponsorLogo`, `TrainingVideo`, `Icons`.
+  - `RouteEffects`: scroll position, page title, description and canonical URL on route change.
+- `src/pages/`: one folder per route. Home is split into `sections/`.
+- `src/index.css`: design tokens, base styles and shared classes (`.display`, `.section`, `.actions`, `.button`).
 
-## App Flow and Routing
-- `src/main.tsx` mounts `App` into `#root` and loads `src/index.css`.
-- `src/App.tsx` wraps routes in `BrowserRouter`, applies `framer-motion` transitions, and renders `Navbar`, `Footer`, and `ScrollToTop`.
-- Routes:
-  - `/` -> `Home`
-  - `/about` -> `About`
-  - `/record` -> `Record`
-  - `/sponsors` -> `Sponsors`
-  - `/contact` -> `Contact`
-  - `*` fallback -> `Home`
+## Design
+- The site is lit like a fight night. The hero is bright, the lights cut to black, then each chapter comes up out of the dark. Sections are full-width blocks of light, black or blue.
+- Colours: black `#000`, light `#eef0f3`, Northern Boxing Academy blue `#0270c2`. `--blue-on-black` is for blue text on black.
+- Type: Archivo only. `.display` is extra condensed, heavy and uppercase. Body text is regular width and sentence case.
+- Kha is cut out of his photos so type can pass behind him (`kha-front.webp`, `kha-back.webp`). `kha-back-lit.webp` is the same photo relit in blue for the Northern Boxing Academy scene, with `haze.webp` behind it. Avoid placing a cutout on flat colour without light around it. Other photos are darkened so their edges reach pure black.
+- On the record page a win is lit, a loss is grey and blue marks a title fight.
 
-## Components
-- `Navbar` (`src/components/Navbar/Navbar.tsx`): sticky navigation with scroll hide/show, mobile hamburger, active link styling, and social links.
-- `Footer` (`src/components/Footer/Footer.tsx`): site map links + social icons and copyright.
-- `HomeVideo` (`src/components/HomeVideo/HomeVideo.tsx`): autoplaying hero video from `public/video/kha-vid.mp4`.
-- `FightHistory` (`src/components/FightHistory/FightHistory.tsx`): renders the latest 3 fights from `src/data/fightData.tsx` and maps opponents to images/flags.
-- `HomePT` (`src/components/HomePT/HomePT.tsx`): personal training blurb and availability grid with Instagram CTA.
-- `HomeSponsors` (`src/components/HomeSponsors/HomeSponsors.tsx`): react-slick carousel of sponsor logos with tiers and a CTA to `/sponsors`.
-- `ScrollToTop` (`src/components/ScrollToTop/ScrollToTop.tsx`): resets scroll position on route changes.
-
-## Pages
-- `Home` (`src/pages/Home/Home.tsx`): hero section driven by `homeData.json`, then HomeVideo, FightHistory, HomePT, HomeSponsors.
-- `About` (`src/pages/About/About.tsx`): biography, stats, and accomplishments using `aboutData.json` with mapped images.
-- `Record` (`src/pages/Record/Record.tsx`): overall record summary and expandable fight table from `fightData.tsx`.
-- `Sponsors` (`src/pages/Sponsors/Sponsors.tsx`): gold/silver sponsor grids with CTA to contact and Instagram.
-- `Contact` (`src/pages/Contact/Contact.tsx`): contact info + EmailJS form with success modal.
-
-## Data
-- `src/pages/Home/homeData.json`: hero title/subtitle and CTA text.
-- `src/pages/About/aboutData.json`: biography, stats, accomplishments, and image keys.
-- `src/data/fightData.tsx`: typed list of fights, dates, results, and metadata.
-
-## Styling, Fonts, and Colours
-- Global CSS variables in `src/index.css`:
-  - `--color-primary: #b8a153` (gold)
-  - `--color-secondary: #383737`
-  - `--color-background: #d3d3d3`
-  - `--color-black: #000000`
-  - `--color-white: #ffffff`
-  - `--color-grey: #979797`
-  - `--color-red: #dc3545`
-  - `--color-green: #28a745`
-- Fonts imported from Google Fonts: Bebas Neue, Oswald, Montserrat, Pacifico, Chakra Petch, Anton, Rye.
-- Additional notable palette usage across CSS:
-  - Gold/sponsor gradients: `#BF953F`, `#FCF6BA`, `#B38728`, `#FBF5B7`, `#AA771C`, `#FFD700`.
-  - Silver accents: `#C0C0C0`, `#bcc6cc`, `#eee`.
-  - Dark UI surfaces: `#1a1a1a`, `#222`, `#111` plus many `rgba(0,0,0,...)` overlays.
-  - Neutral text: `#f8f9fa`, `#333`, `#666`.
-  - Instagram gradient: `#f09433`, `#e6683c`, `#dc2743`, `#cc2366`, `#bc1888`.
+## Motion
+- Put every scroll scene inside `gsap.matchMedia()` with `MOTION_OK`, and its sticky layout inside `@media (prefers-reduced-motion: no-preference)`. Without motion each page must still read as a plain page.
+- Use sticky positioning for held scenes, not ScrollTrigger pinning.
 
 ## Notes
-- Animations handled via `framer-motion` for route transitions; component-level effects are mostly CSS-based.
-- Deployment script uses `gh-pages` with `dist/` output.
+- Never publish a title, statistic or date that cannot be confirmed. BoxRec is the source for bouts.
+- `index.html` holds analytics, share tags and structured data.

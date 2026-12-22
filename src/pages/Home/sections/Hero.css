@@ -1,0 +1,174 @@
+/* The letters fill the window and Kha's head sits in the gap between the words.
+   --letter is the font size, --anchor is where that gap falls. */
+.hero__stage {
+  --letter: min(37.5vw, 74svh);
+  --anchor: 61.5%;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hero__name {
+  position: absolute;
+  inset: calc(var(--nav-height) + 1svh) var(--gutter) auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--letter);
+  line-height: 0.76;
+  /* Lines the letters themselves up with the gutters, not their side bearings */
+  margin-inline: -0.04em;
+}
+
+.hero__word,
+.hero__word > span {
+  display: block;
+}
+
+.hero__figure {
+  position: absolute;
+  bottom: 0;
+  left: var(--anchor);
+  height: 86%;
+  aspect-ratio: 545 / 930;
+  margin-left: calc(86svh * 545 / 930 * -0.4);
+  transform-origin: 40% 30%;
+}
+
+.hero__figure img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+/* The light switch: black over everything, so letters and Kha go dark together */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__foot {
+  position: absolute;
+  inset: auto var(--gutter) clamp(1.5rem, 4svh, 3rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Tall windows: the words stack */
+@media (max-aspect-ratio: 1/1) {
+  .hero__stage {
+    --letter: min(62vw, 44svh);
+    --anchor: 34%;
+    --foot: 12.5rem;
+  }
+
+  .hero__name {
+    flex-direction: column;
+    gap: 0.03em;
+  }
+
+  .hero__word--last {
+    align-self: flex-end;
+  }
+
+  /* He stands above the title line, fading out where the photo ends */
+  .hero__figure {
+    bottom: calc(var(--foot) - 1rem);
+    height: 58%;
+    margin-left: calc(58svh * 545 / 930 * -0.4);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+
+  .hero__foot {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 1rem;
+    height: var(--foot);
+    bottom: 0;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero__foot br {
+    display: none;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .hero__stage {
+    --foot: 9rem;
+  }
+
+  .hero__foot {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+  }
+
+  .hero__foot br {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    height: 225vh;
+    height: 225svh;
+  }
+
+  .hero__stage {
+    position: sticky;
+    top: 0;
+  }
+
+  /* The lights come up and the name steps out from behind him */
+  .hero__stage {
+    animation: lights-up 0.5s 0.1s ease-out backwards;
+  }
+
+  .hero__figure img {
+    animation: step-in 1.1s 0.1s var(--ease) backwards;
+  }
+
+  .hero__word > span {
+    animation: word-out 1s 0.35s var(--ease) backwards;
+  }
+
+  .hero__word--first > span {
+    --from: 45%;
+  }
+
+  .hero__word--last > span {
+    --from: -70%;
+  }
+
+  .hero__foot > * {
+    animation: page-in 0.6s 0.9s ease-out backwards;
+  }
+}
+
+@keyframes lights-up {
+  from {
+    background-color: #000;
+  }
+}
+
+@keyframes step-in {
+  from {
+    transform: translateY(6%);
+    filter: brightness(0);
+  }
+}
+
+@keyframes word-out {
+  from {
+    transform: translateX(var(--from));
+    opacity: 0;
+  }
+}

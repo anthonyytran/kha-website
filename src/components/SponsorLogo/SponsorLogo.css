@@ -1,0 +1,17 @@
+.sponsor-logo {
+  width: 62%;
+  height: auto;
+}
+
+img.sponsor-logo {
+  filter: invert(1);
+}
+
+.sponsor-logo--text {
+  font-size: clamp(1.125rem, 1.7vw, 1.75rem);
+  font-stretch: 75%;
+  font-weight: 750;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}

@@ -1,65 +1,40 @@
-import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Footer.css";
-import instagramIcon from "../../assets/images/instagram.png";
-import tiktokIcon from "../../assets/images/tiktok.png";
-import { Link } from "react-router-dom";
+import { channels, linkProps } from "../../data/channels";
+import { pages } from "../../data/site";
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  // The contact page is already a list of these links
+  const showChannels = useLocation().pathname.replace(/\/$/, "") !== "/contact";
 
   return (
-    <footer className="footer">
-      <div className="footer-content">
-        <div className="site-map">
-          <div className="social-links">
-            <a
-              href="https://www.instagram.com/_khalu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="Instagram"
-            >
-              <img
-                src={instagramIcon}
-                alt="Instagram"
-                className="social-icon"
-              />
-            </a>
-            <a
-              href="https://www.tiktok.com/@_kha.lu?lang=en"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="TikTok"
-            >
-              <img src={tiktokIcon} alt="TikTok" className="social-icon" />
-            </a>
-          </div>
-
-          <nav aria-label="Footer Navigation">
-            <ul className="site-map-links">
-              <li>
-                <Link to="/">Home</Link>
+    <footer className="footer" data-theme="dark">
+      {showChannels && (
+        <ul className="footer__channels">
+          {channels.map(({ name, handle, url, Icon }) => (
+            <li key={name}>
+              <a {...linkProps(url)}>
+                <Icon className="footer__icon" />
+                <span>
+                  <span className="footer__name">{name}</span>
+                  <span className="footer__handle">{handle}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="footer__base">
+        <nav aria-label="Footer">
+          <ul className="footer__pages">
+            {pages.map(({ path, label }) => (
+              <li key={path}>
+                <Link to={path}>{label}</Link>
               </li>
-              <li>
-                <Link to="/about">About</Link>
-              </li>
-              <li>
-                <Link to="/record">Record</Link>
-              </li>
-              <li>
-                <Link to="/sponsors">Sponsors</Link>
-              </li>
-              <li>
-                <Link to="/contact">Contact</Link>
-              </li>
-            </ul>
-          </nav>
-        </div>
-
-        <p className="copyright">
-          &copy; {currentYear} Kha Lu | All rights reserved
-        </p>
+            ))}
+          </ul>
+        </nav>
+        <p>&copy; {new Date().getFullYear()} Kha Lu</p>
       </div>
     </footer>
   );

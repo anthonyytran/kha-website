@@ -1,45 +1,205 @@
-/* Import Google Fonts
-   Bebas Neue: display font for headings/titles across the site.
-   Chakra Petch: body font for paragraphs, labels, and UI text. */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
-
-/* Global Styling */
+/* Design tokens.
+   The page is lit like a fight night: a bright hero, the lights cut, then
+   each chapter comes up out of black. Blue is Northern Boxing Academy's. */
 :root {
-  /* Font and rendering settings */
-  line-height: 1.5;
-  font-weight: 400;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --black: #000;
+  --lit: #eef0f3;
+  --blue: #0270c2;
+  --blue-on-black: #46a6f2;
+  --ash: #a4a9b2; /* secondary text on black */
+  --slate: #4b515b; /* secondary text on light */
 
-  /* Default color palette */
-  --color-primary: #b8a153;
-  --color-primary-rgb: 184, 161, 83;
-  --color-secondary: #383737;
-  --color-background: #d3d3d3;
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-grey: #979797;
-  --color-red: #dc3545;
-  --color-green: #28a745;
+  --font: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+  --section: clamp(5.5rem, 12vw, 11rem);
+  --nav-height: 5rem;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-/* Reset */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
-  height: 100%;
-  background: var(--color-black);
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
-  color: var(--color-white);
-  font-family: 'Chakra Petch', sans-serif;
+html {
+  background: var(--black);
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: var(--black);
+  color: var(--lit);
+  font-family: var(--font);
+  font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+p {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+}
+
+/* Type. One family in two widths: fight-poster condensed and plain text. */
+.display {
+  font-size: clamp(3.5rem, 10.5vw, 12rem);
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.012em;
+  word-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.display--small {
+  font-size: clamp(2.25rem, 4.6vw, 5rem);
+  line-height: 0.9;
+}
+
+/* Grounds. The header reads data-theme to pick its own colours. */
+[data-theme="dark"] {
+  background: var(--black);
+  color: var(--lit);
+}
+
+[data-theme="light"] {
+  background: var(--lit);
+  color: var(--black);
+}
+
+[data-theme="blue"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.section {
+  padding: var(--section) var(--gutter);
+}
+
+/* The first section on a page clears the fixed header */
+.section--first {
+  padding-top: calc(var(--nav-height) + clamp(2.5rem, 7vw, 6rem));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.button:hover {
+  background: var(--lit);
+  color: var(--black);
+}
+
+[data-theme="light"] .button:hover {
+  background: var(--black);
+  color: #fff;
+}
+
+.button--quiet {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentcolor;
+  color: inherit;
+}
+
+/* Page changes */
+.page {
+  animation: page-in 0.3s ease-out;
+}
+
+.page:focus {
+  outline: none;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
