@@ -71,3 +71,50 @@
     top: 0;
   }
 }
+
+/* Phones: a section as tall as what is in it. The name on two lines, then him
+   below it in a faint light. */
+@media (max-aspect-ratio: 1/1) and (max-width: 599px) {
+  .corner {
+    height: auto;
+  }
+
+  .corner__stage {
+    /* "Boxing Academy" is 6.45 times as wide as its type, so it fills the line */
+    --type: calc((100vw - var(--gutter) * 2) / 6.5);
+    position: relative;
+    height: auto;
+    padding: var(--section) var(--gutter) 0;
+  }
+
+  .corner__title,
+  .corner__figure {
+    position: relative;
+    inset: auto;
+  }
+
+  .corner__title .corner__intro {
+    font-size: 1.5rem;
+  }
+
+  .corner__intro > span {
+    display: none;
+  }
+
+  .corner__title > :nth-last-child(-n + 2) {
+    display: inline-block;
+  }
+
+  .corner__figure {
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .corner__haze {
+    top: auto;
+    right: -56vw; /* its brightest point is behind his back */
+    bottom: -20vw;
+    width: 190vw;
+    opacity: 0.3;
+  }
+}
