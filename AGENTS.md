@@ -30,7 +30,7 @@
 - **Logo**: the KL mark is `src/components/Monogram/`. The icons in `public/` use the same path on blue: `favicon.svg`, `favicon.ico` (16 and 32px), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. When they change, raise `?v=` in `index.html` and `site.webmanifest`.
 
 ## Project Structure
-- `public/`: `404.html` (GitHub Pages redirect for paths with no file), `CNAME`, icons, `site.webmanifest` (Android icons), `og.jpg` share image, training video.
+- `public/`: `404.html` (GitHub Pages redirect for paths with no file), `CNAME`, icons, `site.webmanifest` (Android icons), `og.jpg` share image, the training and fight night clips.
 - `vite.config.ts`: the `page-html` plugin writes an HTML file per page (`dist/about.html` and so on), `sitemap.xml` and `robots.txt` from `pages` in `src/data/site.ts`. Each file holds the page's full content, drawn by a second build of the app (`src/prerender.tsx`).
 - `src/main.tsx`: takes over the saved HTML if it belongs to the current address, otherwise draws the page from scratch.
 - `src/data/`: all shared content.
@@ -54,7 +54,6 @@
 - Career headlines on Home sit on a soft pool of dark (`.chapter__shade`), set per chapter and layout in `Story.css`. Keep every headline above 3:1 without the pool being noticeable.
 - On phones the home page hero has its own layout and timing (`PHONE` in `src/lib/motion.ts`): Kha stands below the lettering, never over it.
 - The Northern Boxing Academy and training sections put text and media side by side, never overlapping, and are only as tall as their content. Both are plain layouts without scroll scenes. Headings there are sized to fill their column (`cqi`).
-- `kha-back-lit.webp`, `haze.webp` and `public/video/kha-vid.mp4` are the previous gym and training media. They are unused, and kept until permission for the new photo and clip is confirmed.
 - Buttons and links change over `--hover`.
 - On the record page blue marks a win or a title, and a loss is grey. Each bout is a `<details>` row, so it works from the keyboard, without JavaScript and in the saved HTML.
 
