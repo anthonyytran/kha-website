@@ -1,6 +1,7 @@
 /* Without motion the chapters simply follow one another */
 .story {
   padding-bottom: var(--section);
+  overflow-x: clip; /* the shades reach past the edge of the window */
 }
 
 .chapter {

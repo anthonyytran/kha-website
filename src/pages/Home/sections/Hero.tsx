@@ -2,7 +2,7 @@ import { useRef } from "react";
 import "./Hero.css";
 import SponsorButton from "../../../components/SponsorButton/SponsorButton";
 import khaFront from "../../../assets/photos/kha-front.webp";
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "../../../lib/motion";
+import { gsap, MOTION_OK, PHONE, ScrollTrigger, useGSAP } from "../../../lib/motion";
 
 /** Where the hero goes dark and the story lights its first chapter: as its stage reaches the top. */
 export const LIGHTS_OUT = "top 3%";
@@ -14,7 +14,8 @@ const Hero = () => {
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add(MOTION_OK, () => {
+      media.add({ motion: MOTION_OK, phone: PHONE }, ({ conditions }) => {
+        if (!conditions?.motion) return;
         const stage = gsap.utils.selector(scene)(".hero__stage")[0];
 
         // A switch and not a fade tied to scrolling, so nobody can stop in the dark
@@ -36,6 +37,11 @@ const Hero = () => {
           onRefresh: cutLights,
         });
 
+        // On phones the letters already fill the width, so they part less
+        const { apart, push } = conditions.phone
+          ? { apart: 3, push: 1.06 }
+          : { apart: 14, push: 1.14 };
+
         gsap
           .timeline({
             defaults: { ease: "none" },
@@ -46,9 +52,9 @@ const Hero = () => {
               scrub: 0.4,
             },
           })
-          .to(".hero__word--first", { xPercent: -14, duration: 1 }, 0)
-          .to(".hero__word--last", { xPercent: 14, duration: 1 }, 0)
-          .to(".hero__figure", { scale: 1.14, duration: 1 }, 0)
+          .to(".hero__word--first", { xPercent: -apart, duration: 1 }, 0)
+          .to(".hero__word--last", { xPercent: apart, duration: 1 }, 0)
+          .to(".hero__figure", { scale: push, duration: 1 }, 0)
           .to(".hero__foot", { autoAlpha: 0, duration: 0.1 }, 0.74);
       });
     },

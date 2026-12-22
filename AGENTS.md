@@ -51,6 +51,7 @@
 - Type: Archivo only. `.display` is extra condensed, heavy and uppercase. Body text is regular width and sentence case.
 - Kha is cut out of his photos so type can pass behind him (`kha-front.webp`, `kha-back.webp`). `kha-back-lit.webp` is the same photo relit in blue for the Northern Boxing Academy scene, with `haze.webp` behind it. Avoid placing a cutout on flat colour without light around it. Other photos are darkened so their edges reach pure black.
 - Career headlines on Home sit on a soft pool of dark (`.chapter__shade`), set per chapter and layout in `Story.css`. Keep every headline above 3:1 without the pool being noticeable.
+- On phones the home page hero and Northern Boxing Academy section have their own layout and timing (`PHONE` in `src/lib/motion.ts`): Kha stands below the lettering, never over it, and the academy section is only as tall as its content.
 - Buttons and links change over `--hover`.
 - On the record page blue marks a win or a title, and a loss is grey. Each bout is a `<details>` row, so it works from the keyboard, without JavaScript and in the saved HTML.
 
